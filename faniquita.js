@@ -1,6 +1,6 @@
 /* Faniquita Baby: comportamento próprio da página (o engine scrollcraft fica intocado).
    1. Relógio de sol: navegação pelas horas do dia; o sol percorre o arco e muda com a luz.
-   2. Voo dos blocos B-A-B-Y: saltam do logo do header e pousam um por momento do dia.
+   2. Blocos B-A-B-Y: cada um desce do céu e pousa na sua seção (o hero fica sem eles).
    3. Ponteiro leve nos planos do hero.
    4. Recado: monta a mensagem e abre o WhatsApp. Nada é enviado a este site. */
 (() => {
@@ -26,7 +26,7 @@
      a hora do dia: nascer, manhã, meio-dia, tarde, pôr do sol. No clique, horário, nome e sol
      já mostram o destino e ficam travados nele até a rolagem chegar. */
   const nav = $('.relogio'), arco = $('#arco'), feito = $('#arco-feito'), sol = $('#sol'),
-    raios = $('#sol-raios'), corpo = $('#sol-corpo'), pulo = $('#sol-pulo'), nasce = $('#sol-nasce'), poe = $('#sol-poe'), rotulo = $('#rotulo'), dica = $('#dica'), sub = $('#sub'), setaAnt = $('#seta-ant'), setaProx = $('#seta-prox');
+    raios = $('#sol-raios'), corpo = $('#sol-corpo'), pulo = $('#sol-pulo'), nasce = $('#sol-nasce'), poe = $('#sol-poe'), rotulo = $('#rotulo'), dica = $('#dica'), setaAnt = $('#seta-ant'), setaProx = $('#seta-prox');
   const menuLinks = $$('#menu a[data-i]');                            // o menu do celular espelha o relógio
   const vb = arco.ownerSVGElement.viewBox.baseVal;
   const L = arco.getTotalLength();
@@ -65,8 +65,8 @@
     const pt = arco.getPointAtLength(L * paradas[i]);
     b.style.left = (pt.x / vb.width) * 100 + '%'; b.style.top = (pt.y / vb.height) * 100 + '%';
     b.addEventListener('click', () => ir(i));
-    const mostra = () => { dica.innerHTML = rotuloDe(s); sub.textContent = s.dataset.sub || ''; nav.classList.toggle('previa', i !== atual); };
-    const esconde = () => { nav.classList.remove('previa'); if (atual >= 0) sub.textContent = secoes[atual].dataset.sub || ''; };
+    const mostra = () => { dica.innerHTML = rotuloDe(s); nav.classList.toggle('relogio--previa', i !== atual); };
+    const esconde = () => nav.classList.remove('relogio--previa');
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostra(); });
     b.addEventListener('pointerleave', esconde);
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) mostra(); });
@@ -122,12 +122,11 @@
     atual = i;
     const s = secoes[i];
     rotulo.innerHTML = rotuloDe(s);
-    sub.textContent = s.dataset.sub || '';
     if (!primeira) { rotulo.classList.remove('troca'); void rotulo.offsetWidth; rotulo.classList.add('troca'); }
     marcos.forEach((m, k) => (k === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')));
     menuLinks.forEach((m) => (+m.dataset.i === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')));
     setaAnt.disabled = i === 0; setaProx.disabled = i === secoes.length - 1;
-    nav.classList.remove('previa');
+    nav.classList.remove('relogio--previa');
     alvo = paradas[i];
     if (primeira || reduce) { tSol = alvo; vSol = 0; desenhaSol(); } else viaja();
   };
@@ -196,42 +195,30 @@
   /* ---------------- 2. voo dos blocos ---------------- */
   const voo = !reduce;
   const blocos = $$('.voo__bloco').map((el, i) => ({
-    el, i,
-    casa: $(`[data-casa="${i}"]`), pouso: $(`[data-pouso="${i}"]`),
-    secao: $(`[data-pouso="${i}"]`).closest('section'),
-    pousado: false,
+    el, i, pouso: $(`[data-pouso="${i}"]`), secao: $(`[data-pouso="${i}"]`).closest('section'), pousado: false,
+    alvo: $(`[data-pouso="${i}"] img`),                                 // a imagem do lugar: no WebKit a caixa girada é mais alta que ela
+    giro: parseFloat(getComputedStyle($(`[data-pouso="${i}"]`)).rotate) || 0,   // a inclinação do lugar, fixa no CSS
   }));
   if (voo) document.documentElement.classList.add('voo-on');
 
-  const caixa = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; };
+  // centro e largura real do lugar: a caixa de um elemento girado é maior que ele
+  const caixa = (el) => { const r = el.getBoundingClientRect(); return { cx: (r.left + r.right) / 2, cy: (r.top + r.bottom) / 2, w: el.offsetWidth }; };
+  const ALTO = 100 * 232.81 / 228.9;                                  // altura do bloco-base de 100px
   const voar = () => {
     const y = scrollY;
     for (const b of blocos) {
+      // o hero fica sem blocos: cada um só aparece quando a seção dele entra pela base da tela
+      // e desce do céu até pousar quando o topo dela chega a 35% da altura
       const topoSecao = b.secao.getBoundingClientRect().top + y;
-      // ida: no hero os blocos soltam do logo um de cada vez e sobem como os balões;
-      // cada um desce do céu quando a seção dele chega a 35% da tela
-      const ini = vh * (0.03 + b.i * 0.07);
-      const cheg = Math.max(ini + vh * 0.55, topoSecao - vh * 0.35);
-      const dIni = Math.max(ini + vh * 0.55, cheg - vh * 0.95);
-      const a = ease(clamp((y - dIni) / (cheg - dIni)));               // descida até o pouso
-      const s = clamp((y - ini) / (vh * 0.55));                        // saída do logo do header
-      const c = caixa(b.casa), p = caixa(b.pouso);
+      const dIni = topoSecao - vh, cheg = topoSecao - vh * 0.35;
+      const a = ease(clamp((y - dIni) / (cheg - dIni)));
+      const p = caixa(b.alvo);
       const W = clamp(vh * 0.1, 52, 92);                               // tamanho em voo
       const ceu = -W * 1.6;
       const lado = b.i % 2 ? 1 : -1;
-      let x, yy, w, rot = 0, op = 1;
-      if (a <= 0) {
-        // o bloco salta do logo do header, mergulha na sala e sobe com os balões
-        const g = ease(Math.min(1, s * 3.2));                            // primeiro corre pelo alto até a raia
-        const faixa = innerWidth * (0.36 + b.i * 0.09);                 // cada um numa raia, perto dos balões
-        x = lerp(c.x, faixa, g) + Math.sin(s * Math.PI * 1.5) * W * 0.5 * lado;
-        yy = lerp(c.y, ceu, Math.pow(s, 2.2)) + Math.sin(Math.PI * clamp((s - 0.18) / 0.82)) * vh * 0.42;  // depois mergulha
-        w = lerp(c.w, W, g); rot = s * 18 * -lado;
-        op = clamp(s / 0.03);
-      } else {
-        x = lerp(p.x - lado * vh * 0.2, p.x, a); yy = lerp(ceu, p.y, a); w = lerp(W, p.w, a);
-        rot = (1 - a) * 24 * lado;
-      }
+      const cx = lerp(p.cx - lado * vh * 0.2, p.cx, a), cy = lerp(ceu, p.cy, a), w = lerp(W, p.w, a);
+      const x = cx - 50, yy = cy - ALTO / 2;                            // o bloco gira e escala pelo centro
+      const rot = b.giro + (1 - a) * 24 * lado, op = a > 0 ? 1 : 0;
       b.el.style.opacity = op;
       b.el.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${(w / 100).toFixed(4)})`;
       const pousou = a >= 1;
@@ -249,10 +236,12 @@
   }
 
   /* ---------------- laço ---------------- */
-  let pedido = false;
-  const quadro = () => { pedido = false; relogio(); if (voo) voar(); };
+  // depois que a rolagem para, as seções ainda terminam as entradas (transições por tempo);
+  // o laço segue 1,2 s a mais para os blocos acompanharem o lugar até ele assentar
+  let pedido = false, ate = 0;
+  const quadro = (t) => { pedido = false; relogio(); if (voo) { voar(); if (t < ate) agenda(); } };
   const agenda = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
-  addEventListener('scroll', agenda, { passive: true });
+  addEventListener('scroll', () => { ate = performance.now() + 1200; agenda(); }, { passive: true });
   addEventListener('resize', () => { medir(); agenda(); });
   new ResizeObserver(() => { medir(); agenda(); }).observe(document.body);
   addEventListener('load', () => { medir(); agenda(); });

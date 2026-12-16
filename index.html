@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#FFF7EE">
 <meta property="og:title" content="Creche Faniquita Baby">
 <meta property="og:description" content="Cuidando e educando com carinho desde 2016. Agende uma visita.">
-<meta property="og:image" content="assets/hero-sala.webp">
+<meta property="og:image" content="assets/hero-sala.webp?v=2">
 <link rel="icon" href="assets/bloco-a.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/hero-sala.webp" as="image">
+<link rel="preload" href="assets/hero-sala.webp?v=2" as="image">
 <link rel="preload" href="assets/hero-menina.webp" as="image">
 <link rel="stylesheet" href="scrollcraft.css">
 <style>
@@ -69,8 +69,6 @@ a { color: inherit; }
 }
 .rolou .barra__marca::before { opacity: 1; }
 .barra__marca img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 6px hsl(var(--sc-shadow-color) / .18)); }
-.casa { position: absolute; top: 68.527%; width: 12.105%; aspect-ratio: 228.9 / 232.81; pointer-events: none; }
-.casa:nth-of-type(1) { left: 25.699%; } .casa:nth-of-type(2) { left: 37.805%; } .casa:nth-of-type(3) { left: 49.910%; } .casa:nth-of-type(4) { left: 62.015%; }
 .barra .btn { justify-self: end; min-height: 44px; font-size: 1rem; }
 /* relógio de sol: a caixa tem a proporção exata do viewBox (240×60), então
    os marcos em % caem no mesmo ponto do arco em qualquer largura */
@@ -128,25 +126,20 @@ a { color: inherit; }
 @keyframes rotulo-troca { from { opacity: 0; translate: 0 4px; } }
 .relogio__dica { color: var(--sc-ink-soft); opacity: 0; translate: 0 3px; pointer-events: none; }
 .relogio__dica b { color: var(--sc-ink); font-weight: 600; }
-.relogio.previa .relogio__rotulo { opacity: 0; translate: 0 -3px; }
-.relogio.previa .relogio__dica { opacity: 1; translate: 0 0; }
-.relogio__sub, .relogio__seta { display: none; }
+.relogio--previa .relogio__rotulo { opacity: 0; translate: 0 -3px; }
+.relogio--previa .relogio__dica { opacity: 1; translate: 0 0; }
+.relogio__seta { display: none; }
 @media (min-width: 1100px) {
   .relogio { width: 272px; margin-top: 2px; }
-  .relogio__fundo { inset: -8px -86px -42px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .relogio__fundo { inset: -8px -86px -30px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
   .relogio__rotulo, .relogio__dica { font-size: 1rem; bottom: 0; }
-  .relogio__sub {
-    display: block; position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; margin: 0; white-space: nowrap;
-    padding: .32em .9em; border-radius: 999px; background: rgb(var(--ceu) / .5);
-    font: 600 .75rem/1.1 var(--sc-font-text); color: var(--sc-ink-soft); transition: background-color 300ms;
-  }
   .relogio__seta {
-    display: grid; place-items: center; position: absolute; top: 50%; width: 36px; height: 36px; translate: 0 -50%; padding: 0; border: 0; border-radius: 50%;
+    display: grid; place-items: center; position: absolute; top: 40%; width: 36px; height: 36px; translate: 0 -50%; padding: 0; border: 0; border-radius: 50%;
     background: rgb(254 122 174 / .13); color: var(--sc-ink); cursor: pointer;
     transition: background-color 160ms, transform 160ms var(--sc-ease-out), opacity 200ms;
   }
   .relogio__seta[hidden] { display: none; }
-  .relogio__seta--ant { left: -60px; } .relogio__seta--prox { right: -60px; }
+  .relogio__seta--ant { left: -46px; } .relogio__seta--prox { right: -46px; }
   .relogio__seta svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .relogio__seta:disabled { opacity: .3; cursor: default; }
   .relogio__seta:not(:disabled):hover { background: rgb(254 122 174 / .26); transform: scale(1.06); }
@@ -170,7 +163,7 @@ a { color: inherit; }
 .voo { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: none; }
 .voo-on .voo { display: block; }
 .voo__bloco {
-  position: absolute; left: 0; top: 0; opacity: 0; width: 100px; aspect-ratio: 228.9 / 232.81; transform-origin: 0 0; will-change: transform;
+  position: absolute; left: 0; top: 0; opacity: 0; width: 100px; aspect-ratio: 228.9 / 232.81; transform-origin: 50% 50%; will-change: transform;
   filter: drop-shadow(0 6px 8px hsl(var(--sc-shadow-color) / .22));
 }
 .voo__bloco img { display: block; width: 100%; height: 100%; transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1); }
@@ -227,6 +220,7 @@ a { color: inherit; }
 .marca__blocos { display: flex; justify-content: center; margin-top: -4.6%; width: 100%; }
 .marca__blocos .lugar { width: 12.12%; }
 /* título em duas linhas fixas: a fonte é medida para a linha mais longa (≈11,4em) caber antes dos balões */
+br.so-cel { display: none; }
 .chegada h1 { font-size: clamp(2rem, min(3.3vw, 6.2svh), 4.1rem); max-width: none; white-space: nowrap; line-height: 1.05; color: var(--sc-ink); }
 .chegada__sub { margin: .9rem 0 1.4rem; max-width: 30ch; font-size: clamp(1.05rem, 1.25vw, 1.25rem); color: var(--sc-ink-soft); line-height: 1.5; }
 .chegada__beat {
@@ -456,7 +450,8 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   .plano--sala img { -webkit-mask: linear-gradient(to bottom, transparent, #000 16%); mask: linear-gradient(to bottom, transparent, #000 16%); }
   .plano--texto { position: absolute; z-index: 3; left: calc(.58 * max(100vw, calc(60svh * 1.7778)) - 50vw); right: auto; top: calc(max(60svh, 56.25vw) - 100svh); bottom: auto; width: 100vw; display: block; padding: calc(var(--barra-h) + .8rem) var(--sc-gutter) 0; transform: translate3d(0, calc(var(--p) * -4vh), 0); }
   .chegada__copy { padding-top: 0; }
-  .chegada h1 { font-size: clamp(1.4rem, 6.2vw, 2rem); }
+  .chegada h1 { font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.02; }   /* no celular o título cresce em quatro linhas (quebras .so-cel) */
+  br.so-cel { display: inline; }
   .chegada__sub { margin: .6rem 0 1rem; font-size: 1rem; max-width: 34ch; }
   .chegada__beat { left: var(--sc-gutter); right: var(--sc-gutter); max-width: none; bottom: 1.2rem; font-size: 1.0625rem; }
   .plano--menina { transform: translate3d(calc(var(--p) * -4vw), 0, 0) scale(calc(1 + var(--p) * .05)); }
@@ -492,7 +487,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   .cena { --cena-w: max(100vw, calc(52svh * 1.7778)); --cena-h: max(52svh, 56.25vw); }
   .plano--texto { left: calc(.58 * max(100vw, calc(52svh * 1.7778)) - 50vw); top: calc(max(52svh, 56.25vw) - 100svh); }
   .chegada__sub { display: none; }
-  .chegada h1 { margin-bottom: 1rem; font-size: clamp(1.35rem, 6vw, 1.9rem); }
+  .chegada h1 { margin-bottom: 1.1rem; font-size: clamp(2rem, 10vw, 2.8rem); }
 }
 @media (max-width: 430px) {
   .barra { gap: .4rem; padding-inline: 1rem; }
@@ -514,7 +509,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 <a class="vh pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="barra">
-  <a class="barra__marca" href="#chegada" aria-label="Creche Faniquita Baby, início"><img src="assets/logo-completo.svg" alt="" width="1891" height="763"><span class="casa" data-casa="0"></span><span class="casa" data-casa="1"></span><span class="casa" data-casa="2"></span><span class="casa" data-casa="3"></span></a>
+  <a class="barra__marca" href="#chegada" aria-label="Creche Faniquita Baby, início"><img src="assets/logo-completo.svg" alt="" width="1891" height="763"></a>
   <nav class="relogio" aria-label="O dia na creche">
     <div class="relogio__fundo" aria-hidden="true"></div>
     <svg viewBox="0 0 240 60" aria-hidden="true">
@@ -547,7 +542,6 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
     <!-- marcos posicionados pelo script; sem JS ficam ocultos e o rótulo resume -->
     <p class="relogio__rotulo" id="rotulo" aria-live="polite"><b>07h</b> Chegada</p>
     <p class="relogio__dica" id="dica" aria-hidden="true"></p>
-    <p class="relogio__sub" id="sub" aria-hidden="true">Nascer do sol · recepção com carinho</p>
     <button class="relogio__seta relogio__seta--ant" type="button" id="seta-ant" aria-label="Momento anterior do dia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
     <button class="relogio__seta relogio__seta--prox" type="button" id="seta-prox" aria-label="Próximo momento do dia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </nav>
@@ -578,13 +572,13 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 <main id="conteudo">
 
   <!-- 07h · CHEGADA: pin + planos -->
-  <section id="chegada" class="chegada" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#FFF7EE" data-hora="07h" data-nome="Chegada" data-sub="Nascer do sol · recepção com carinho">
+  <section id="chegada" class="chegada" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#FFF7EE" data-hora="07h" data-nome="Chegada">
     <div data-sc-stage>
       <div class="cena">
-        <div class="plano plano--sala"><div class="ponteiro"><img src="assets/hero-sala.webp" alt="" width="2560" height="1440" fetchpriority="high"></div></div>
+        <div class="plano plano--sala"><div class="ponteiro"><img src="assets/hero-sala.webp?v=2" alt="" width="2560" height="1440" fetchpriority="high"></div></div>
         <div class="plano plano--texto">
           <div class="chegada__copy" data-sc-cue="0 0.66 0">
-            <h1 class="sc-display">Cuidando e <span class="com-faisca">educando<span class="faisca" aria-hidden="true"></span></span><br>com carinho desde 2016.</h1>
+            <h1 class="sc-display">Cuidando <br class="so-cel">e <span class="com-faisca">educando<span class="faisca" aria-hidden="true"></span></span><br>com carinho <br class="so-cel">desde 2016.</h1>
             <p class="chegada__sub">Uma creche para os primeiros anos, onde cada dia vira descoberta.</p>
             <a class="btn" href="#visita">Agendar visita</a>
           </div>
@@ -598,7 +592,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 08h · ACOLHIDA: flow + reveal -->
-  <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida" data-sub="Manhã · acolhimento">
+  <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida">
     <div class="sc-wrap">
       <div class="sc-stack" data-sc-in data-sc-stagger="70">
         <span class="hora">08h</span>
@@ -615,7 +609,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 09h · BRINCAR: pan -->
-  <section id="brincar" class="brincar" data-sc-act="pan" data-sc-span="3.5" data-sc-drift="#FFF0C4" data-hora="09h" data-nome="Brincar" data-sub="Manhã · atividades e descobertas">
+  <section id="brincar" class="brincar" data-sc-act="pan" data-sc-span="3.5" data-sc-drift="#FFF0C4" data-hora="09h" data-nome="Brincar">
     <div data-sc-stage>
       <div class="brincar__selo"><span class="lugar lugar--pouso" data-pouso="1"><img src="assets/bloco-a.svg" alt=""></span></div>
       <div class="trilho" data-sc-pan="0.04">
@@ -637,7 +631,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 11h-13h · CALMA: flow + parallax, silêncio autoral -->
-  <section id="calma" class="calma" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="11h" data-nome="Lanche e soneca" data-sub="Meio-dia · alimentação e descanso">
+  <section id="calma" class="calma" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="11h" data-nome="Lanche e soneca">
     <div class="sc-wrap">
       <div class="calma__lanche" data-sc-in>
         <figure><img class="deco-selo deco-selo--maca" src="assets/deco/selo-maca.svg" alt="" aria-hidden="true" width="80" height="80"><img src="assets/lanche.webp" alt="Mesa baixa com pratinhos de frutas cortadas e mãos de crianças pegando os pedaços" width="1200" height="800" loading="lazy"></figure>
@@ -655,7 +649,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 17h · BUSCA: pin, a porta abre (ápice) -->
-  <section id="busca" class="busca" data-sc-act="pin" data-sc-span="3" data-sc-drift="#FFE7D2" data-hora="17h" data-nome="Busca" data-sub="Pôr do sol · o reencontro">
+  <section id="busca" class="busca" data-sc-act="pin" data-sc-span="3" data-sc-drift="#FFE7D2" data-hora="17h" data-nome="Busca">
     <div data-sc-stage>
       <div class="busca__quadro">
         <picture class="busca__foto">
@@ -683,7 +677,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- VISITA: flow, o logo se remonta e o convite vira mensagem -->
-  <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita" data-sub="Fim do dia · venha conhecer">
+  <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita">
     <div class="sc-wrap visita__grid">
       <div>
         <h2 class="sc-display"><span class="com-faisca">Venha<span class="faisca" aria-hidden="true"></span></span> conhecer a Faniquita.</h2>

@@ -18,3 +18,6 @@ lab/*
 !lab/nuvens.mjs
 !lab/coracao.mjs
 !lab/veu.mjs
+!lab/tremida.mjs
+!lab/blocos.mjs
+!lab/setas.mjs
