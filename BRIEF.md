@@ -54,7 +54,7 @@ Todas as crianças vestem o uniforme da creche: camiseta branca com mancha azul 
 | Hora | Device | Por quê |
 |---|---|---|
 | 07h Chegada | pin 1.8 + 4 planos (sala, texto, menina, blocos de espuma) | travelling lateral com taxas diferentes; a manchete fica na parede, atrás da menina; os blocos da frente cruzam diante dela |
-| 08h Acolhida | flow + reveal (nuvem) + count real (10 anos) | confiança pede leitura, não espetáculo |
+| 08h Acolhida | flow + reveal (nuvem); o contador "10 anos" saiu a pedido (16/12) | confiança pede leitura, não espetáculo |
 | 09h Brincar | pan 3.2 com formas recortadas | amplitude: muitas atividades, lado a lado |
 | 11h-13h Calma | flow + parallax leve, chão azul com borda ondulada | silêncio autoral antes do ápice |
 | 17h Busca | pin 4.0, a porta real da creche (foto) abre em 3D, a câmera atravessa o vão e a foto do reencontro fica em tela cheia com o texto e os corações; a rolagem segue direto para a visita (span 3) | ápice, maior span da página |
