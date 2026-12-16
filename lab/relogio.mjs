@@ -1,7 +1,7 @@
 // Confere o relógio de sol: sol centrado no ponto ativo (clique e rolagem), rótulo sincronizado, prints por largura.
 import { chromium, webkit } from 'playwright-core';
 const URL = 'http://localhost:4480';
-const tamanhos = [[1440, 900], [1024, 768], [834, 1112], [390, 844], [360, 640]];
+const tamanhos = [[1440, 900], [1280, 720], [1024, 768]];   // até 860px o relógio some e o menu ☰ assume (lab/menu.mjs)
 const motores = [['chrome', () => chromium.launch({ channel: 'chrome' })],
   ['webkit', () => webkit.launch({ executablePath: process.env.HOME + '/Library/Caches/ms-playwright/webkit-2359/pw_run.sh' })]];
 let falhas = 0;

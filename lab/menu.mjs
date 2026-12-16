@@ -29,8 +29,9 @@ for (const [nome, abrir] of motores) {
     agendarHeader: getComputedStyle(document.querySelector('.barra__agendar')).display,
     botao: getComputedStyle(document.querySelector('.menu-botao')).display,
     agendarHero: getComputedStyle(document.querySelector('.chegada .btn')).display,
+    relogio: getComputedStyle(document.querySelector('.relogio')).display,
   }));
-  confere(vis.agendarHeader === 'none' && vis.botao !== 'none' && vis.agendarHero !== 'none', `${nome}: header sem "Agendar visita", com ☰; hero com o botão (${JSON.stringify(vis)})`);
+  confere(vis.agendarHeader === 'none' && vis.botao !== 'none' && vis.agendarHero !== 'none' && vis.relogio === 'none', `${nome}: header sem relógio e sem "Agendar visita", com ☰; hero com o botão (${JSON.stringify(vis)})`);
   await p.click('.menu-botao'); await p.waitForTimeout(450);
   const aberto = await p.evaluate(() => ({
     exp: document.querySelector('.menu-botao').getAttribute('aria-expanded'),
@@ -42,6 +43,18 @@ for (const [nome, abrir] of motores) {
   }));
   confere(aberto.exp === 'true' && !aberto.hidden && aberto.inerte && aberto.foco && aberto.agendar && aberto.atual === '0', `${nome}: abre, foco no menu (${aberto.foco}), página inerte, "Agendar visita" dentro, 07h marcado`);
   if (nome === 'chrome') await p.screenshot({ path: 'lab/relogio/menu-aberto.png' });
+  for (const [w, h] of [[390, 844], [360, 640], [834, 1112]]) {
+    await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150);
+    const c = await p.evaluate(() => {
+      const m = document.getElementById('menu'); m.scrollTop = m.scrollHeight;
+      const fim = document.querySelector('#menu .menu__agendar').getBoundingClientRect().bottom;
+      const topo = Math.min(...[...document.querySelectorAll('.menu__nuvem')].map((n) => n.getBoundingClientRect().top));
+      return { fim: Math.round(fim), topo: Math.round(topo) };
+    });
+    confere(c.fim <= c.topo, `${nome} ${w}x${h}: nuvens abaixo do menu (botão termina em ${c.fim}px, nuvem começa em ${c.topo}px)`);
+    if (nome === 'chrome') await p.screenshot({ path: `lab/relogio/menu-${w}.png` });
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
   await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   const fechou = await p.evaluate(() => ({ hidden: document.getElementById('menu').hidden, foco: document.activeElement?.className }));
   confere(fechou.hidden && fechou.foco === 'menu-botao', `${nome}: Esc fecha e devolve o foco ao ☰`);

@@ -341,16 +341,10 @@ a { color: inherit; }
 .busca__selo { position: absolute; z-index: 3; top: calc(var(--barra-h) + 1.2rem); left: var(--sc-gutter); }
 .busca__selo .lugar { --bloco: clamp(56px, 5.5vw, 80px); rotate: -7deg; }
 
-/* ---------- VISITA: o logo se remonta sobre o convite ---------- */
+/* ---------- VISITA: o convite ---------- */
 .visita { position: relative; min-height: 100svh; padding: calc(var(--barra-h) + clamp(2rem, 6vh, 4rem)) 0 0; display: flex; flex-direction: column; }
 .visita__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.marca--fim { position: relative; width: min(30rem, 80vw); margin: 0 0 2rem; align-items: flex-start; }
-/* os blocos nas coordenadas exatas do logo original (viewBox 1891×763 da palavra) */
-.marca--fim .marca__blocos { position: absolute; inset: 0; display: block; margin: 0; }
-.marca--fim .marca__blocos .lugar { position: absolute; top: 68.527%; width: 12.105%; }
-.marca--fim .lugar:nth-child(1) { left: 25.699%; } .marca--fim .lugar:nth-child(2) { left: 37.805%; }
-.marca--fim .lugar:nth-child(3) { left: 49.910%; } .marca--fim .lugar:nth-child(4) { left: 62.015%; }
-.visita h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); max-width: 12ch; text-wrap: balance; }
+.visita h2 { font-size: clamp(3rem, min(7vw, 11svh), 7.4rem); line-height: .98; max-width: 10ch; text-wrap: balance; }
 .visita .sc-body { margin-top: 1.2rem; font-size: 1.1875rem; line-height: 1.6; }
 .recado {
   position: relative; padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 32px; background: var(--sc-surface);
@@ -385,7 +379,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 
 /* ---------- elementos decorativos (faíscas, corações, selos, nuvens, colina) ---------- */
 .com-faisca { position: relative; white-space: nowrap; }
-.faisca { position: absolute; left: calc(100% + .06em); top: -.42em; width: .78em; height: .78em;
+.faisca { position: absolute; left: calc(100% - .16em); top: -.26em; width: .98em; height: .9em;
   background: url(assets/deco/faisca.svg) center / contain no-repeat; pointer-events: none; }
 .foto-forma img.deco-selo, .calma img.deco-selo {  /* vence as regras de foto (largura 100%, máscara, cantos) */
   position: absolute; z-index: 3; display: block; height: auto; aspect-ratio: auto; border-radius: 0; -webkit-mask: none; mask: none;
@@ -394,7 +388,8 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 .foto-forma img.deco-selo--coracao { width: clamp(54px, 5.6vw, 80px); right: 4%; left: auto; bottom: 16%; top: auto; rotate: 10deg; }
 .calma img.deco-selo--maca { width: clamp(48px, 4.2vw, 62px); right: -12px; bottom: -12px; rotate: 8deg; }
 .calma img.deco-selo--zzz { width: clamp(56px, 5vw, 76px); left: -16px; bottom: -14px; rotate: -6deg; }
-.deco-coracoes { position: absolute; left: -.2rem; top: calc(-1 * clamp(3.4rem, 5.4vw, 5rem)); width: clamp(56px, 5.4vw, 84px); height: auto; pointer-events: none; filter: drop-shadow(0 4px 10px rgb(42 24 56 / .35)); }
+/* o mesmo selo de coração da acolhida */
+.deco-coracoes { position: absolute; left: -.2rem; top: calc(-1 * clamp(4rem, 6.2vw, 5.8rem)); width: clamp(58px, 5.4vw, 84px); height: auto; rotate: -8deg; pointer-events: none; filter: drop-shadow(0 6px 14px rgb(42 24 56 / .35)); }
 .colina { position: relative; height: clamp(140px, 17vw, 240px); margin-top: clamp(2rem, 6vh, 4rem); background: url(assets/deco/morros.svg) center bottom / 100% 100% no-repeat; pointer-events: none; }
 .colina__urso { position: absolute; left: max(var(--sc-gutter), 6vw); bottom: 10%; width: clamp(96px, 9.5vw, 150px); height: auto; filter: drop-shadow(0 10px 12px hsl(var(--sc-shadow-color) / .22)); }
 .colina__broto { position: absolute; bottom: 30%; width: clamp(34px, 3.4vw, 54px); height: auto; transform-origin: 50% 100%; }
@@ -403,7 +398,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 .visita .rodape { background: #E4F4D2; margin-top: 0; padding-top: 1.4rem; }
 .visita .colina { margin-top: auto; }
 @media (max-width: 860px) {
-  .deco-coracoes { top: -3.4rem; width: 50px; }
+  .deco-coracoes { top: -3.9rem; width: 52px; }
   .colina__urso { width: 92px; left: var(--sc-gutter); }
 }
 
@@ -421,7 +416,6 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   .menu-aberto .menu-botao span:nth-child(2) { opacity: 0; }
   .menu-aberto .menu-botao span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   .menu-aberto { overflow: hidden; }
-  .menu-aberto .relogio { visibility: hidden; }
   .menu-aberto .barra__marca::before { opacity: 0; }
 
   .menu {
@@ -445,9 +439,12 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   .menu__lista a[aria-current="step"] { background: #fff; box-shadow: 0 8px 20px -12px hsl(var(--sc-shadow-color) / .45); }
   .menu__lista a[aria-current="step"] b { background: var(--sc-accent); color: #fff; }
   .menu__agendar { position: relative; z-index: 1; align-self: stretch; justify-content: center; min-height: 54px; margin-top: 1.4rem; font-size: 1.125rem; }
-  .menu__nuvem { position: fixed; bottom: -2px; height: auto; pointer-events: none; }
-  .menu__nuvem--a { left: -6vw; width: 58vw; aspect-ratio: 400 / 220; }
-  .menu__nuvem--b { right: -8vw; width: 66vw; aspect-ratio: 400 / 220; }
+  /* as nuvens do hero, nos cantos de baixo e metade fora da tela; o padding de baixo do menu
+     reserva a faixa delas, então a lista e o botão nunca ficam por cima */
+  .menu { padding-bottom: calc(min(25vw, 150px) + 1.5rem); }
+  .menu__nuvem { position: fixed; bottom: 0; height: auto; aspect-ratio: 400 / 180; translate: 0 38%; pointer-events: none; }
+  .menu__nuvem--a { left: -8vw; width: min(56vw, 320px); }
+  .menu__nuvem--b { right: -8vw; width: min(50vw, 290px); }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) { .menu, .menu__lista li { transition: none; } }
 
@@ -456,24 +453,22 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   :root { --barra-h: 64px; }
   .barra { grid-template-columns: auto 1fr auto; gap: .5rem; }
   .barra__marca { width: 92px; }
-  .relogio { justify-self: center; align-self: start; width: 156px; margin-top: 7px; }
-  .relogio__fundo { inset: -12px -14px -19px; }
-  .relogio__rotulo, .relogio__dica { font-size: .6875rem; bottom: auto; top: calc(100% + 3px); }
-  .relogio__marco { width: 28px; height: 28px; }
-  .relogio__marco::after { inset: 11px; }
-  .relogio__marco.passou::after { box-shadow: 0 0 0 1.5px #FFC04D; }
+  .relogio { display: none; }   /* no celular, quem leva às seções é o menu ☰ */
 
   .cena { --cena-w: max(100vw, calc(60svh * 1.7778)); --cena-h: max(60svh, 56.25vw); top: auto; bottom: 0; translate: -58% 0; }
   .plano--sala img { -webkit-mask: linear-gradient(to bottom, transparent, #000 16%); mask: linear-gradient(to bottom, transparent, #000 16%); }
   .plano--texto { position: absolute; z-index: 3; left: calc(.58 * max(100vw, calc(60svh * 1.7778)) - 50vw); right: auto; top: calc(max(60svh, 56.25vw) - 100svh); bottom: auto; width: 100vw; display: block; padding: calc(var(--barra-h) + .8rem) var(--sc-gutter) 0; transform: translate3d(0, calc(var(--p) * -4vh), 0); }
   .chegada__copy { padding-top: 0; }
-  .marca--fim { width: min(70vw, 19rem); margin-bottom: 1.4rem; }
   .chegada h1 { font-size: clamp(1.4rem, 6.2vw, 2rem); }
   .chegada__sub { margin: .6rem 0 1rem; font-size: 1rem; max-width: 34ch; }
   .chegada__beat { left: var(--sc-gutter); right: var(--sc-gutter); max-width: none; bottom: 1.2rem; font-size: 1.0625rem; }
   .plano--menina { transform: translate3d(calc(var(--p) * -4vw), 0, 0) scale(calc(1 + var(--p) * .05)); }
-  .plano--nuvem-esq { left: 33%; top: 88%; width: 21%; height: 14%; transform: translate3d(calc(var(--p) * -14vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .2)); }
-  .plano--nuvem-dir { left: 71%; top: 89%; width: 17%; height: 13%; transform: translate3d(calc(var(--p) * 2vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .3)); }
+  /* nuvens nos cantos da tela: o lado reto e a base ficam fora dela (a janela visível começa em .58 × cena − 50vw) */
+  .plano--nuvem-esq, .plano--nuvem-dir { top: auto; bottom: -3vw; height: auto; aspect-ratio: 400 / 180; }
+  .plano--nuvem-esq { left: calc(.58 * var(--cena-w) - 50vw - 9vw); width: 50vw; transform-origin: 0 100%;
+    transform: translate3d(calc(var(--p) * -14vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .2)); }
+  .plano--nuvem-dir { left: calc(.58 * var(--cena-w) + 50vw - 42vw + 9vw); width: 42vw; transform-origin: 100% 100%;
+    transform: translate3d(calc(var(--p) * 6vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .3)); }
 
   .acolhida .sc-wrap, .visita__grid { grid-template-columns: 1fr; }
   .acolhida figure { order: -1; width: 88%; margin-inline: auto; }
@@ -505,9 +500,8 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 @media (max-width: 430px) {
   .barra { gap: .4rem; padding-inline: 1rem; }
   .barra__marca { width: 78px; }
-  .relogio { width: 132px; }
 }
-@media (max-width: 370px) { .barra__marca { width: 70px; } .relogio { width: 118px; } .relogio__rotulo, .relogio__dica { font-size: .625rem; } }
+@media (max-width: 370px) { .barra__marca { width: 70px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .plano, .plano > .ponteiro, .busca__foto img { transform: none !important; translate: none !important; }
@@ -686,7 +680,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
       <div class="busca__selo"><span class="lugar lugar--pouso" data-pouso="3"><img src="assets/bloco-y.svg" alt=""></span></div>
       <div class="busca__copy" data-sc-cue="0.7 1 0.14 0">
         <h2 class="sc-display">A melhor parte do dia é quando você chega.</h2>
-        <img class="deco-coracoes" src="assets/deco/coracoes.svg" alt="" aria-hidden="true" width="120" height="100">
+        <img class="deco-coracoes" src="assets/deco/coracao.svg" alt="" aria-hidden="true" width="96" height="92">
         <p>E ela tem um dia inteiro pra te contar.</p>
       </div>
     </div>
@@ -696,12 +690,6 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita" data-sub="Fim do dia · venha conhecer">
     <div class="sc-wrap visita__grid">
       <div>
-        <p class="marca marca--fim" role="img" aria-label="Faniquita Baby">
-          <img class="marca__palavra" src="assets/logo-palavra.svg" alt="" width="1891" height="763">
-          <span class="marca__blocos">
-            <span class="lugar" data-fim="0"><img src="assets/bloco-b1.svg" alt=""></span><span class="lugar" data-fim="1"><img src="assets/bloco-a.svg" alt=""></span><span class="lugar" data-fim="2"><img src="assets/bloco-b2.svg" alt=""></span><span class="lugar" data-fim="3"><img src="assets/bloco-y.svg" alt=""></span>
-          </span>
-        </p>
         <h2 class="sc-display"><span class="com-faisca">Venha<span class="faisca" aria-hidden="true"></span></span> conhecer a Faniquita.</h2>
         <p class="sc-body">Conte um pouco sobre a sua criança e a gente combina a visita pelo WhatsApp. Turmas, vagas e horários, a gente explica na conversa.</p>
       </div>
