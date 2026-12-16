@@ -7,5 +7,6 @@ lab/*
 !lab/tiros.mjs
 !lab/func.mjs
 !lab/visual.mjs
+!lab/relogio.mjs
 !lab/folha.py
 !lab/hero.json
