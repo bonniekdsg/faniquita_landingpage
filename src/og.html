@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Imagem de compartilhamento (WhatsApp, redes): 1200×630. Gerada por src/og.mjs → assets/og.jpg -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Fredoka; src: url(../fonts/fredoka-latin.woff2) format("woff2"); font-weight: 300 700; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FFF7EE; }
+.cena { position: absolute; left: -50px; top: -40px; width: 1300px; aspect-ratio: 2560 / 1440; }
+.cena img { position: absolute; display: block; }
+.sala { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a sala é uma placa limpa (sem a menina), então a menina vai sozinha para a direita */
+.menina { left: calc(48.713% + 300px); top: 4.51%; width: 21.029%; height: 92.222%; }
+/* logo e frase no centro: o WhatsApp no celular recorta a prévia pelo meio, quase quadrada.
+   O véu creme some em direção à menina, à direita */
+.veu { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 46% 88% at 47% 46%, rgb(255 247 238 / .97), rgb(255 247 238 / .9) 52%, rgb(255 247 238 / .4) 78%, rgb(255 247 238 / 0) 100%); }
+.marca { position: absolute; left: 50%; top: 70px; width: 470px; translate: -50% 0; }
+.marca img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgb(120 60 80 / .18)); }
+.frase { position: absolute; left: 0; right: 0; top: 338px; margin: 0; text-align: center; font: 600 44px/1.08 Fredoka, sans-serif; color: #2A1838; letter-spacing: -.005em; }
+.frase span { color: #D22C6B; }
+.nuvem { position: absolute; bottom: -8px; aspect-ratio: 400 / 180;
+  -webkit-mask: url(../assets/deco/nuvem.svg) center bottom / 100% 100% no-repeat; mask: url(../assets/deco/nuvem.svg) center bottom / 100% 100% no-repeat; }
+.nuvem--azul { left: -40px; width: 330px; background: #BFDDF7; }
+.nuvem--rosa { right: -40px; width: 300px; background: #F2C4DA; transform: scaleX(-1); }
+</style></head><body>
+<div class="cena"><img class="sala" src="../assets/hero-sala.webp" alt=""><img class="menina" src="../assets/hero-menina.webp" alt=""></div>
+<div class="veu"></div>
+<div class="marca"><img src="../assets/logo-completo.svg" alt="Faniquita Baby"></div>
+<p class="frase">Cuidando e educando<br>com carinho <span>desde 2016.</span></p>
+<span class="nuvem nuvem--azul"></span><span class="nuvem nuvem--rosa"></span>
+</body></html>
