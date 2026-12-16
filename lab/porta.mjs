@@ -1,7 +1,7 @@
 // Quadros da cena da porta (17h) em pontos de --sc-p, desktop e celular.
 import { chromium } from 'playwright-core';
 const nav = await chromium.launch({ channel: 'chrome' });
-const ps = [0, .2, .34, .5, .64, .8, 1];
+const ps = [0, .2, .34, .5, .66, .8, 1];
 for (const [w, h, t] of [[1440, 900, 'd'], [390, 844, 'm']]) {
   const pg = await nav.newPage({ viewport: { width: w, height: h } });
   await pg.goto('http://localhost:4480/#busca', { waitUntil: 'load' }); await pg.waitForTimeout(600);

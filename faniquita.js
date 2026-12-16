@@ -27,6 +27,7 @@
      já mostram o destino e ficam travados nele até a rolagem chegar. */
   const nav = $('.relogio'), arco = $('#arco'), feito = $('#arco-feito'), sol = $('#sol'),
     raios = $('#sol-raios'), corpo = $('#sol-corpo'), pulo = $('#sol-pulo'), nasce = $('#sol-nasce'), poe = $('#sol-poe'), rotulo = $('#rotulo'), dica = $('#dica'), sub = $('#sub'), setaAnt = $('#seta-ant'), setaProx = $('#seta-prox');
+  const menuLinks = $$('#menu a[data-i]');                            // o menu do celular espelha o relógio
   const vb = arco.ownerSVGElement.viewBox.baseVal;
   const L = arco.getTotalLength();
   feito.style.strokeDasharray = `${L} ${L}`;
@@ -124,6 +125,7 @@
     sub.textContent = s.dataset.sub || '';
     if (!primeira) { rotulo.classList.remove('troca'); void rotulo.offsetWidth; rotulo.classList.add('troca'); }
     marcos.forEach((m, k) => (k === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')));
+    menuLinks.forEach((m) => (+m.dataset.i === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')));
     setaAnt.disabled = i === 0; setaProx.disabled = i === secoes.length - 1;
     nav.classList.remove('previa');
     alvo = paradas[i];
@@ -155,6 +157,41 @@
     document.documentElement.classList.toggle('rolou', scrollY > 8);
     if (trava < 0) ativar(secaoAtiva());
   };
+
+  /* ---------------- 1b. menu hambúrguer (celular) ----------------
+     Abre por cima da página, que fica inerte e parada; Esc, o X ou um link fecham.
+     Um link usa a mesma navegação travada do relógio. */
+  const menuBotao = $('.menu-botao'), menu = $('#menu'), conteudo = $('main');
+  let menuAberto = false, menuTempo;
+  const abrirMenu = (abrir, devolveFoco = true) => {
+    if (abrir === menuAberto) return;
+    menuAberto = abrir;
+    menuBotao.setAttribute('aria-expanded', String(abrir));
+    menuBotao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    document.documentElement.classList.toggle('menu-aberto', abrir);
+    if (conteudo) conteudo.inert = abrir;
+    clearTimeout(menuTempo);
+    if (abrir) {
+      menu.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('aberto')));
+      (menu.querySelector('[aria-current]') || menuLinks[0]).focus({ preventScroll: true });
+    } else {
+      menu.classList.toggle('aberto', false);
+      menuTempo = setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 280);
+      if (devolveFoco) menuBotao.focus({ preventScroll: true });
+    }
+  };
+  menuBotao.addEventListener('click', () => abrirMenu(!menuAberto));
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    abrirMenu(false, false);
+    const i = secoes.indexOf($(a.getAttribute('href')));
+    if (i >= 0) ir(i);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto) abrirMenu(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) abrirMenu(false, false); });
 
   /* ---------------- 2. voo dos blocos ---------------- */
   const voo = !reduce;

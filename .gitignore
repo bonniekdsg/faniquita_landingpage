@@ -10,5 +10,6 @@ lab/*
 !lab/relogio.mjs
 !lab/porta.mjs
 !lab/deco.mjs
+!lab/menu.mjs
 !lab/folha.py
 !lab/hero.json
