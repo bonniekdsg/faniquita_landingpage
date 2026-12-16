@@ -1,6 +1,6 @@
 /* Faniquita Baby: comportamento próprio da página (o engine scrollcraft fica intocado).
    1. Relógio de sol: navegação pelas horas do dia; o sol percorre o arco e muda com a luz.
-   2. Voo dos blocos B-A-B-Y: saltam do logo do header, pousam um por momento do dia, voltam a formar o logo no convite.
+   2. Voo dos blocos B-A-B-Y: saltam do logo do header e pousam um por momento do dia.
    3. Ponteiro leve nos planos do hero.
    4. Recado: monta a mensagem e abre o WhatsApp. Nada é enviado a este site. */
 (() => {
@@ -197,17 +197,15 @@
   const voo = !reduce;
   const blocos = $$('.voo__bloco').map((el, i) => ({
     el, i,
-    casa: $(`[data-casa="${i}"]`), pouso: $(`[data-pouso="${i}"]`), fim: $(`[data-fim="${i}"]`),
+    casa: $(`[data-casa="${i}"]`), pouso: $(`[data-pouso="${i}"]`),
     secao: $(`[data-pouso="${i}"]`).closest('section'),
     pousado: false,
   }));
-  const visita = $('#visita');
   if (voo) document.documentElement.classList.add('voo-on');
 
   const caixa = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; };
   const voar = () => {
     const y = scrollY;
-    const topoVisita = visita.getBoundingClientRect().top + y;
     for (const b of blocos) {
       const topoSecao = b.secao.getBoundingClientRect().top + y;
       // ida: no hero os blocos soltam do logo um de cada vez e sobem como os balões;
@@ -217,15 +215,12 @@
       const dIni = Math.max(ini + vh * 0.55, cheg - vh * 0.95);
       const a = ease(clamp((y - dIni) / (cheg - dIni)));               // descida até o pouso
       const s = clamp((y - ini) / (vh * 0.55));                        // saída do logo do header
-      // volta: todos se reúnem no logo do convite
-      const vIni = topoVisita - vh * 1.05, vFim = topoVisita - vh * 0.2;
-      const v = ease(clamp((y - vIni) / (vFim - vIni)));
-      const c = caixa(b.casa), p = caixa(b.pouso), f = caixa(b.fim);
+      const c = caixa(b.casa), p = caixa(b.pouso);
       const W = clamp(vh * 0.1, 52, 92);                               // tamanho em voo
       const ceu = -W * 1.6;
       const lado = b.i % 2 ? 1 : -1;
       let x, yy, w, rot = 0, op = 1;
-      if (v <= 0 && a <= 0) {
+      if (a <= 0) {
         // o bloco salta do logo do header, mergulha na sala e sobe com os balões
         const g = ease(Math.min(1, s * 3.2));                            // primeiro corre pelo alto até a raia
         const faixa = innerWidth * (0.36 + b.i * 0.09);                 // cada um numa raia, perto dos balões
@@ -233,17 +228,13 @@
         yy = lerp(c.y, ceu, Math.pow(s, 2.2)) + Math.sin(Math.PI * clamp((s - 0.18) / 0.82)) * vh * 0.42;  // depois mergulha
         w = lerp(c.w, W, g); rot = s * 18 * -lado;
         op = clamp(s / 0.03);
-      } else if (v <= 0) {
+      } else {
         x = lerp(p.x - lado * vh * 0.2, p.x, a); yy = lerp(ceu, p.y, a); w = lerp(W, p.w, a);
         rot = (1 - a) * 24 * lado;
-      } else {
-        x = lerp(p.x, f.x, v); yy = lerp(p.y, f.y, v); w = lerp(p.w, f.w, v);
-        yy -= Math.sin(Math.PI * v) * vh * 0.12;
-        rot = Math.sin(Math.PI * v) * 16 * lado;
       }
       b.el.style.opacity = op;
       b.el.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${(w / 100).toFixed(4)})`;
-      const pousou = (a >= 1 && v <= 0) || v >= 1;
+      const pousou = a >= 1;
       if (pousou !== b.pousado) { b.pousado = pousou; b.el.classList.toggle('pousou', pousou); if (pousou) setTimeout(() => b.el.classList.remove('pousou'), 380); }
     }
   };
