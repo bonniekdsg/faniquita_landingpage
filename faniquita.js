@@ -70,7 +70,7 @@
     b.addEventListener('pointerleave', esconde);
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) mostra(); });
     b.addEventListener('blur', esconde);
-    nav.appendChild(b);
+    nav.insertBefore(b, setaProx);                                      // foco: anterior, horários, próximo
     return b;
   });
 
