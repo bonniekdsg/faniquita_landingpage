@@ -24,8 +24,7 @@ def save(img, name, q, maxw):
 save(P, 'hero-sala', 74, 2560)
 g = H.convert('RGBA'); g.putalpha(m_g); save(g, 'hero-menina', 84, 1400)
 b = H.convert('RGBA'); b.putalpha(m_b)
-l = b.copy(); l.paste((0, 0, 0, 0), (W // 2, 0, W, Ht)); save(l, 'hero-blocos-esq', 80, 1200)
-r = b.copy(); r.paste((0, 0, 0, 0), (0, 0, W // 2, Ht)); save(r, 'hero-blocos-dir', 80, 1200)
+# os pufes saíram do hero em 16/12/2026 (viraram nuvens chapadas em CSS); a máscara segue só para tirar o recorte da menina
 json.dump(meta, open('assets/hero.json', 'w'), indent=1)
 for k, v in meta.items(): print(k, v)
 st = P.convert('RGBA'); st.alpha_composite(b); st.alpha_composite(g)

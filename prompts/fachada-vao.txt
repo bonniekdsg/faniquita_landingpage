@@ -1,0 +1,5 @@
+Edit this exact photograph. Change ONLY the doorway; every other pixel must stay identical (same framing, same position, same size, same light, same wall, frame, plants, stones and gravel).
+
+Remove both cream door leaves completely, including their handles and hinges. The doorway becomes an empty opening. Fill the ENTIRE opening with one flat, uniform pure chroma green color, exactly RGB(0,255,0) / #00FF00: no texture, no shading, no gradient, no shadow, no light, no reflections.
+
+The green area fills everything inside the inner edge of the yellow arched frame: from the inner curve of the arch at the top, along the inner vertical sides, down to the light threshold at the bottom. Nothing of the old door remains inside the frame. The yellow frame itself, including its inner edge thickness, stays exactly as it is, with a clean crisp edge against the green.

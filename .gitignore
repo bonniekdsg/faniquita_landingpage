@@ -8,5 +8,7 @@ lab/*
 !lab/func.mjs
 !lab/visual.mjs
 !lab/relogio.mjs
+!lab/porta.mjs
+!lab/deco.mjs
 !lab/folha.py
 !lab/hero.json
