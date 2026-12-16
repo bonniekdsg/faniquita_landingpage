@@ -245,9 +245,6 @@ a { color: inherit; }
 .acolhida .sc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .acolhida h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); max-width: 11ch; }
 .acolhida .sc-body { font-size: 1.1875rem; line-height: 1.65; }
-.dez { display: flex; align-items: baseline; gap: .6rem; margin-top: var(--sc-7) !important; }
-.dez__n { font: 600 clamp(4rem, 8vw, 7rem)/.9 var(--sc-font-display); color: var(--sc-accent); font-variant-numeric: tabular-nums; }
-.dez__t { font: 500 1.25rem/1.25 var(--sc-font-display); color: var(--sc-ink); max-width: 12ch; }
 .foto-forma { position: relative; margin: 0; }
 .foto-forma img { display: block; width: 100%; height: auto; object-fit: cover; }
 .foto-forma--nuvem img { aspect-ratio: 4 / 5; -webkit-mask: url(assets/formas/nuvem.svg) center / 100% 100% no-repeat; mask: url(assets/formas/nuvem.svg) center / 100% 100% no-repeat; }
@@ -600,7 +597,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
     </div>
   </section>
 
-  <!-- 08h · ACOLHIDA: flow + reveal + count -->
+  <!-- 08h · ACOLHIDA: flow + reveal -->
   <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida" data-sub="Manhã · acolhimento">
     <div class="sc-wrap">
       <div class="sc-stack" data-sc-in data-sc-stagger="70">
@@ -608,7 +605,6 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
         <h2 class="sc-display">Bom <span class="com-faisca">dia.<span class="faisca" aria-hidden="true"></span></span><br>Pode entrar.</h2>
         <p class="sc-body">Aqui, quem recebe a criança se abaixa até a altura dela. Um abraço, um nome chamado com carinho, a mão segurando a mão até ela se sentir em casa.</p>
         <p class="sc-body">É assim que a Faniquita cuida e educa: sem pressa, olho no olho, com a família por perto.</p>
-        <div class="dez"><span class="dez__n" data-sc-count="0 10">10</span><span class="dez__t">anos de histórias desde 2016</span></div>
       </div>
       <figure class="foto-forma foto-forma--nuvem" data-sc-reveal="up" data-sc-reveal-at="0.08 0.5">
         <img src="assets/acolhida.webp" alt="Educadora ajoelhada recebe um menino de mochila azul na entrada da creche" width="1100" height="1375" loading="lazy">
