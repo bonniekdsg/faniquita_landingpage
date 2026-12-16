@@ -8,7 +8,7 @@ const confere = (ok, msg) => { if (!ok) falhas++; console.log(`  ${ok ? 'ok   ' 
 for (const [nome, abrir] of motores) {
   const nav = await abrir();
   // título: duas linhas e sem sair da tela, do celular ao desktop
-  for (const [w, h] of [[1440, 900], [1280, 720], [1024, 768], [834, 1112], [390, 844], [360, 640]]) {
+  for (const [w, h] of [[1440, 900], [1280, 720], [1024, 768], [834, 1112], [390, 844], [390, 664], [360, 640]]) {
     const p = await nav.newPage({ viewport: { width: w, height: h } });
     await p.goto(URL, { waitUntil: 'load' }); await p.waitForTimeout(400);
     const t = await p.evaluate(() => {
@@ -17,8 +17,8 @@ for (const [nome, abrir] of motores) {
       const balao = document.querySelector('.plano--menina img').getBoundingClientRect();
       return { linhas: Math.round(r.height / lh), dir: Math.round(r.right), vw: innerWidth, menina: Math.round(balao.left) };
     });
-    confere(t.linhas === 2 && t.dir <= t.vw - 8, `${nome} ${w}x${h}: título em ${t.linhas} linhas, termina em ${t.dir}px (tela ${t.vw}, menina começa em ${t.menina})`);
-    if (nome === 'chrome') await p.screenshot({ path: `lab/relogio/titulo-${w}.png`, clip: { x: 0, y: 0, width: w, height: Math.min(h, 560) } });
+    confere((w > 860 ? t.linhas === 2 : t.linhas >= 2 && t.linhas <= 4) && t.dir <= t.vw - 8, `${nome} ${w}x${h}: título em ${t.linhas} linhas, termina em ${t.dir}px (tela ${t.vw}, menina começa em ${t.menina})`);
+    if (nome === 'chrome') await p.screenshot({ path: `lab/relogio/titulo-${w}.png`, fullPage: false });
     await p.close();
   }
   // menu

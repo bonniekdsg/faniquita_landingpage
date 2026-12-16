@@ -60,7 +60,7 @@ Todas as crianças vestem o uniforme da creche: camiseta branca com mancha azul 
 | 17h Busca | pin 4.0, a porta real da creche (foto) abre em 3D, a câmera atravessa o vão e a foto do reencontro fica em tela cheia com o texto e os corações; a rolagem segue direto para a visita (span 3) | ápice, maior span da página |
 | Visita | flow, logo remontado + compositor de mensagem | resolve e segura; rodapé dentro da cena |
 
-Assinatura: voo dos blocos B-A-B-Y (faniquita.js). Desde 16/12/2026 o hero não tem logo (pedido do usuário: redundante com o header); os blocos saltam do logo do header, correm pelo alto, mergulham na sala e sobem com os balões. Navegação: relógio de sol em arco (faniquita.js).
+Assinatura: voo dos blocos B-A-B-Y (faniquita.js). Desde 16/12/2026 o hero não tem logo (pedido do usuário: redundante com o header); desde 16/12 (pedido do usuário) os blocos não passam mais pelo hero nem voltam ao convite: cada um desce do céu quando a sua seção entra na tela e pousa no lugar dela, com a inclinação do lugar. Navegação: relógio de sol em arco (faniquita.js).
 
 ## Fotos com referência real (16/12/2026)
 
@@ -77,3 +77,11 @@ O usuário enviou fotos da filha na creche como referência. Os rostos foram bor
 - **Hero:** a sala ganhou brinquedos coloridos (arco-íris de madeira, livros, planta pendente, bandeirinhas) e um véu creme atrás do título e do logo do header.
 - **Celular:** menu hambúrguer (momentos do dia + "Agendar visita"); o header fica com logo, relógio de sol e ☰, e o hero mantém o seu "Agendar visita".
 - **Hero:** título em duas linhas fixas ("Cuidando e educando / com carinho desde 2016.").
+
+## Ajustes de 16/12/2026 (tarde)
+
+- Celular: título do hero em quatro linhas e maior ("Cuidando / e educando / com carinho / desde 2016."), fechando o vão até a foto.
+- `hero-sala.webp?v=2`: o celular mostrava a placa antiga guardada em cache.
+- Relógio (desktop): sem a pílula de subtítulo; a classe de prévia virou `relogio--previa` (a antiga `.previa` colidia com a caixa do WhatsApp e fazia o header pular 5 px no hover); setas dentro do vidro.
+- Blocos B-A-B-Y: sem o trecho do hero; pousam pelo centro da imagem do lugar, com a inclinação dele, e o laço segue 1,2 s depois da rolagem para acompanhar as entradas por tempo.
+- Conferência nova: lab/blocos.mjs, lab/tremida.mjs, lab/setas.mjs.
