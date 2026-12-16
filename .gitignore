@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+# imagens brutas do gerador (o site usa as versões WebP em assets/)
+out/
+# saída das conferências visuais; só os scripts entram
+lab/*
+!lab/tiros.mjs
+!lab/func.mjs
+!lab/visual.mjs
+!lab/folha.py
+!lab/hero.json

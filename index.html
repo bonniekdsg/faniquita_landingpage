@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creche Faniquita Baby · cuidando e educando com carinho desde 2016</title>
+<meta name="description" content="Creche Faniquita Baby: cuidando e educando com carinho desde 2016. Conheça o dia a dia da creche e agende uma visita pelo WhatsApp.">
+<meta name="theme-color" content="#FFF7EE">
+<meta property="og:title" content="Creche Faniquita Baby">
+<meta property="og:description" content="Cuidando e educando com carinho desde 2016. Agende uma visita.">
+<meta property="og:image" content="assets/hero-sala.webp">
+<link rel="icon" href="assets/bloco-a.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero-sala.webp" as="image">
+<link rel="preload" href="assets/hero-menina.webp" as="image">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face { font-family: "Fredoka"; src: url(fonts/fredoka-latin.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fonts/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fonts/nunito-italic-latin.woff2) format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
+
+:root {
+  --sc-canvas: #FFF7EE; --sc-surface: #FFFFFF;
+  --sc-ink: #2A1838; --sc-ink-soft: #6A5373;
+  --sc-accent: #D12B6B; --sc-accent-ink: #FFFFFF;
+  --sc-font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --sc-font-text: "Nunito", ui-rounded, system-ui, sans-serif;
+  --sc-shadow-color: 330 40% 30%;
+  --rosa: #FE7AAE; --rosa-claro: #FDA0C8; --azul: #81C9FD; --amarelo: #FEE285; --menta: #B3EEBB;
+  --chao-brincar: #FFF0C4; --chao-calma: #E4F2FF; --chao-busca: #FFE7D2; --chao-visita: #FFE5F0;
+  --r-forma: 28px;
+  --barra-h: 76px;
+}
+html { scroll-padding-top: calc(var(--barra-h) + 8px); }
+body { font-family: var(--sc-font-text); font-size: 1.0625rem; }
+.sc-display { font-family: var(--sc-font-display); font-weight: 600; letter-spacing: -0.012em; line-height: 1; }
+::selection { background: var(--rosa-claro); color: var(--sc-ink); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sc-accent); outline-offset: 3px; border-radius: 10px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular:focus { position: fixed !important; z-index: 60; left: 1rem; top: 1rem; width: auto; height: auto; clip-path: none; padding: .7rem 1rem; border-radius: 999px; background: var(--sc-ink); color: #fff; font: 600 1rem var(--sc-font-display); }
+
+/* ---------- botões: um rótulo, "Agendar visita", em todo lugar ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: 0 1.4em;
+  border: 0; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink);
+  font: 600 1.0625rem/1 var(--sc-font-display); letter-spacing: .01em; text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 8px 18px -8px hsl(var(--sc-shadow-color) / .55);
+  transition: transform 140ms var(--sc-ease-out), box-shadow 160ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out);
+}
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #B8215C; transform: translateY(-1px); } }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ---------- barra: marca, relógio de sol, convite ---------- */
+.barra {
+  position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--barra-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0 var(--sc-gutter);
+  pointer-events: none;
+}
+.barra > * { pointer-events: auto; }
+.barra__marca { position: relative; isolation: isolate; justify-self: start; display: block; width: 132px; }
+.barra__marca::before {  /* aba de vidro, irmã do relógio: só aparece depois que a página rola, para o logo não brigar com o conteúdo */
+  content: ""; position: absolute; z-index: -1; inset: -40px -12px -8px; border-radius: 0 0 26px 26px;
+  background: rgb(255 255 255 / .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px -10px hsl(var(--sc-shadow-color) / .35); opacity: 0; transition: opacity 240ms var(--sc-ease-out);
+}
+.rolou .barra__marca::before { opacity: 1; }
+.barra__marca img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 6px hsl(var(--sc-shadow-color) / .18)); }
+.casa { position: absolute; top: 68.527%; width: 12.105%; aspect-ratio: 228.9 / 232.81; pointer-events: none; }
+.casa:nth-of-type(1) { left: 25.699%; } .casa:nth-of-type(2) { left: 37.805%; } .casa:nth-of-type(3) { left: 49.910%; } .casa:nth-of-type(4) { left: 62.015%; }
+.barra .btn { justify-self: end; min-height: 44px; font-size: 1rem; }
+.relogio { position: relative; width: 248px; height: 64px; margin-top: 6px; }
+.relogio__fundo {
+  position: absolute; inset: -6px -14px -2px; border-radius: 0 0 140px 140px / 0 0 60px 60px;
+  background: rgb(255 255 255 / .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px -10px hsl(var(--sc-shadow-color) / .35);
+}
+.relogio svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.relogio__arco { fill: none; stroke: #EADCE6; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+.relogio__feito { fill: none; stroke: var(--amarelo); stroke-width: 4; stroke-linecap: round; }
+.relogio__sol { transition: fill 300ms linear; }
+.relogio__marco {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.relogio__marco::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #D9C6D3; transition: background-color 160ms, transform 160ms var(--sc-ease-out); }
+.relogio__marco[aria-current="step"]::after { background: var(--sc-accent); transform: scale(1.2); }
+@media (hover: hover) and (pointer: fine) { .relogio__marco:hover::after { transform: scale(1.35); background: var(--rosa); } }
+.relogio__rotulo {
+  position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; margin: 0;
+  font: 600 .8125rem/1 var(--sc-font-display); letter-spacing: .02em; color: var(--sc-ink);
+}
+.relogio__rotulo b { color: var(--sc-accent); font-weight: 600; }
+
+/* ---------- etiqueta de hora (a gramática: a hora é a navegação) ---------- */
+.hora {
+  display: inline-flex; align-items: center; gap: .45em; padding: .38em .85em .38em .5em; border-radius: 999px;
+  background: var(--sc-surface); color: var(--sc-ink); font: 600 .9375rem/1 var(--sc-font-display); letter-spacing: .02em;
+  box-shadow: 0 1px 0 #fff inset, 0 4px 12px -6px hsl(var(--sc-shadow-color) / .35);
+}
+.hora::before { content: ""; width: 1.05em; height: 1.05em; border-radius: 50%; background: radial-gradient(circle, #FFC93C 52%, #FFE7A0 54% 64%, transparent 66%); }
+
+/* ---------- blocos B-A-B-Y: lugares no fluxo e o voo ---------- */
+.lugar { display: inline-block; width: var(--bloco, 64px); aspect-ratio: 228.9 / 232.81; vertical-align: middle; }
+.lugar img { display: block; width: 100%; height: 100%; }
+.voo-on .lugar img { visibility: hidden; }
+.voo-on .lugar--pouso { visibility: visible; }
+.lugar--pouso { visibility: hidden; }           /* sem JS ou sem movimento: só o logo e o fechamento mostram blocos */
+.voo { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: none; }
+.voo-on .voo { display: block; }
+.voo__bloco {
+  position: absolute; left: 0; top: 0; opacity: 0; width: 100px; aspect-ratio: 228.9 / 232.81; transform-origin: 0 0; will-change: transform;
+  filter: drop-shadow(0 6px 8px hsl(var(--sc-shadow-color) / .22));
+}
+.voo__bloco img { display: block; width: 100%; height: 100%; transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1); }
+.voo__bloco.pousou img { transform: scale(1.12) rotate(-4deg); }
+
+/* ---------- 07h CHEGADA: hero em planos ---------- */
+.chegada [data-sc-stage] { overflow: hidden; background: var(--sc-canvas); }
+.cena {
+  --p: var(--sc-p, 0);
+  --cena-w: max(106vw, 188.45svh); --cena-h: max(106svh, 59.625vw);   /* 16:9 com 3% de sangria por lado */
+  position: absolute; left: 50%; top: 50%; width: var(--cena-w); height: var(--cena-h); translate: -50% -50%;
+}
+.plano { position: absolute; will-change: transform; }
+.plano > .ponteiro { width: 100%; height: 100%; translate: calc(var(--mx, 0) * var(--px, 0px)) calc(var(--my, 0) * var(--px, 0px) * .6); transition: translate 600ms var(--sc-ease-out); }
+.plano img { display: block; width: 100%; height: 100%; }
+.plano--sala { inset: -2%; transform: translate3d(calc(var(--p) * -2vw), 0, 0) scale(calc(1 + var(--p) * .035)); --px: 6px; }
+.plano--sala img { object-fit: cover; }
+.plano--menina {
+  left: 48.713%; top: 4.51%; width: 21.029%; height: 92.222%; transform-origin: 50% 100%;
+  transform: translate3d(calc(var(--p) * -9vw), 0, 0) scale(calc(1 + var(--p) * .06)); --px: 14px;
+}
+.plano--menina::after {  /* contato com o tapete: a placa limpa perdeu a sombra dela */
+  content: ""; position: absolute; left: 22%; right: 26%; bottom: -1.2%; height: 4%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(70 45 35 / .38), transparent);
+}
+.plano--blocos-esq { left: 0; top: 79.608%; width: 26.728%; height: 20.392%; transform-origin: 0 100%;
+  transform: translate3d(calc(var(--p) * -24vw), calc(var(--p) * 5vh), 0) scale(calc(1 + var(--p) * .3)); --px: 22px; }
+.plano--blocos-dir { left: 84.853%; top: 77.32%; width: 15.147%; height: 22.68%; transform-origin: 100% 100%;
+  transform: translate3d(calc(var(--p) * 2vw), calc(var(--p) * 5vh), 0) scale(calc(1 + var(--p) * .42)); --px: 22px; }
+.plano--texto {
+  z-index: 1; left: max(var(--sc-gutter), calc(50% - 50vw + var(--sc-gutter))); top: 0; bottom: 0; display: flex; align-items: center;
+  width: min(46vw, 700px); transform: translate3d(calc(var(--p) * -4vw), calc(var(--p) * -5vh), 0);
+  align-items: flex-start; padding-top: calc((var(--cena-h) - 100svh) / 2 + var(--barra-h) + clamp(1.5rem, 13vh, 8rem));
+}
+.plano--menina, .plano--blocos-esq, .plano--blocos-dir { z-index: 2; }
+.chegada__copy { padding-top: 0; }
+.marca { display: flex; flex-direction: column; align-items: center; width: min(28vw, 400px, 40svh); margin: 0 0 clamp(1rem, 2.6vh, 1.8rem); --bloco: 12.1%; }
+.marca__palavra { display: block; width: 100%; height: auto; }
+.marca__blocos { display: flex; justify-content: center; margin-top: -4.6%; width: 100%; }
+.marca__blocos .lugar { width: 12.12%; }
+.chegada h1 { font-size: clamp(2.4rem, min(4.3vw, 7.4svh), 4.75rem); max-width: 13ch; text-wrap: balance; color: var(--sc-ink); }
+.chegada__sub { margin: .9rem 0 1.4rem; max-width: 30ch; font-size: clamp(1.05rem, 1.25vw, 1.25rem); color: var(--sc-ink-soft); line-height: 1.5; }
+.chegada__beat {
+  position: absolute; z-index: 3; right: var(--sc-gutter); bottom: clamp(2rem, 8vh, 5rem); max-width: 22rem; margin: 0;
+  padding: 1rem 1.25rem; border-radius: 22px; background: rgb(255 255 255 / .9); box-shadow: 0 10px 30px -14px hsl(var(--sc-shadow-color) / .45);
+  font: 500 1.1875rem/1.35 var(--sc-font-display); color: var(--sc-ink);
+}
+.chegada__beat .hora { margin-bottom: .6rem; }
+
+/* ---------- 08h ACOLHIDA ---------- */
+.acolhida { position: relative; z-index: 2; }
+.acolhida::before {  /* a mesma borda ondulada da calma, agora na cor do papel, subindo sobre a foto do hero */
+  content: ""; position: absolute; left: 0; right: 0; top: -19px; height: 20px; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, var(--sc-canvas) 19.5px, transparent 20px) 50% 0 / 40px 20px repeat-x;
+}
+.acolhida .sc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.acolhida h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); max-width: 11ch; }
+.acolhida .sc-body { font-size: 1.1875rem; line-height: 1.65; }
+.dez { display: flex; align-items: baseline; gap: .6rem; margin-top: var(--sc-7) !important; }
+.dez__n { font: 600 clamp(4rem, 8vw, 7rem)/.9 var(--sc-font-display); color: var(--sc-accent); font-variant-numeric: tabular-nums; }
+.dez__t { font: 500 1.25rem/1.25 var(--sc-font-display); color: var(--sc-ink); max-width: 12ch; }
+.foto-forma { position: relative; margin: 0; }
+.foto-forma img { display: block; width: 100%; height: auto; object-fit: cover; }
+.foto-forma--nuvem img { aspect-ratio: 4 / 5; -webkit-mask: url(assets/formas/nuvem.svg) center / 100% 100% no-repeat; mask: url(assets/formas/nuvem.svg) center / 100% 100% no-repeat; }
+.foto-forma .lugar { position: absolute; --bloco: clamp(64px, 7vw, 96px); top: -4%; left: -5%; rotate: -8deg; }
+.enfeite { position: absolute; pointer-events: none; }
+
+/* ---------- 09h BRINCAR: trilho lateral ---------- */
+.brincar [data-sc-stage] { display: flex; align-items: center; overflow: hidden; }
+.trilho { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3rem); padding: calc(var(--barra-h) + 1rem) var(--sc-gutter) 2rem; width: max-content; }
+.trilho__abre { width: min(30rem, 78vw); flex: none; }
+.trilho__abre h2 { font-size: clamp(2.6rem, 5vw, 5rem); margin: 1rem 0 1.2rem; }
+.trilho__abre .sc-body { font-size: 1.125rem; line-height: 1.6; }
+.atv { flex: none; width: clamp(16rem, 22vw, 21rem); margin: 0; }
+.atv:nth-of-type(odd) { rotate: -2deg; } .atv:nth-of-type(even) { rotate: 1.6deg; translate: 0 2.5rem; }
+.atv img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.atv--arco img { -webkit-mask: url(assets/formas/arco.svg) 0 0 / 100% 100%; mask: url(assets/formas/arco.svg) 0 0 / 100% 100%; }
+.atv--flor img { aspect-ratio: 1; -webkit-mask: url(assets/formas/flor.svg) 0 0 / 100% 100%; mask: url(assets/formas/flor.svg) 0 0 / 100% 100%; }
+.atv--ticket img { -webkit-mask: url(assets/formas/ticket.svg) 0 0 / 100% 100%; mask: url(assets/formas/ticket.svg) 0 0 / 100% 100%; }
+.atv--selo img { aspect-ratio: 1; -webkit-mask: url(assets/formas/selo.svg) 0 0 / 100% 100%; mask: url(assets/formas/selo.svg) 0 0 / 100% 100%; }
+.atv--gota img { -webkit-mask: url(assets/formas/gota.svg) 0 0 / 100% 100%; mask: url(assets/formas/gota.svg) 0 0 / 100% 100%; }
+.atv--nuvem img { -webkit-mask: url(assets/formas/nuvem.svg) 0 0 / 100% 100%; mask: url(assets/formas/nuvem.svg) 0 0 / 100% 100%; }
+.atv figcaption { margin-top: 1rem; }
+.atv h3 { margin: 0; font: 600 1.75rem/1 var(--sc-font-display); }
+.atv p { margin: .4rem 0 0; color: var(--sc-ink-soft); line-height: 1.45; max-width: 24ch; }
+/* uma cor por cartão, nunca a mesma em dois vizinhos */
+.atv:nth-of-type(7n+1) h3 { color: #C2255F; } .atv:nth-of-type(7n+2) h3 { color: #2F7D45; } .atv:nth-of-type(7n+3) h3 { color: #1F6FAE; }
+.atv:nth-of-type(7n+4) h3 { color: #8A3FA0; } .atv:nth-of-type(7n+5) h3 { color: #9A5A00; } .atv:nth-of-type(7n+6) h3 { color: #C2255F; }
+.atv:nth-of-type(7n+7) h3 { color: #1F6FAE; }
+.trilho__fecha { flex: none; width: 17rem; font: 500 1.375rem/1.3 var(--sc-font-display); }
+.trilho__fecha a { display: inline-block; margin-top: .8rem; color: var(--sc-accent); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.brincar__selo { position: absolute; top: calc(var(--barra-h) + 1.2rem); right: var(--sc-gutter); display: flex; align-items: center; gap: .7rem; z-index: 2; }
+.brincar__selo .lugar { --bloco: clamp(56px, 5.5vw, 80px); rotate: 6deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .brincar .atv { opacity: calc(.55 + .45 * clamp(0, (var(--sc-p, 0) * 10 - var(--i, 0) + 1.4), 1)); }
+}
+
+/* ---------- 11h-13h CALMA: silêncio autoral ---------- */
+.calma { position: relative; background: var(--chao-calma); color: var(--sc-ink); padding-block: clamp(5rem, 14vh, 9rem); margin-block: 30px; }
+.calma::before, .calma::after { content: ""; position: absolute; left: 0; right: 0; height: 30px; background: radial-gradient(circle at 50% 100%, var(--chao-calma) 15px, transparent 15.5px) 50% 0 / 40px 30px repeat-x; }
+.calma::before { top: -29px; }
+.calma::after { bottom: -29px; transform: scaleY(-1); }
+.calma .sc-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.calma__lanche { grid-column: 1 / span 5; }
+.calma__soneca { grid-column: 7 / span 6; margin-top: clamp(4rem, 14vh, 9rem); }
+.calma figure { margin: 0 0 1.5rem; }
+.calma img { display: block; width: 100%; height: auto; border-radius: var(--r-forma); }
+.calma__lanche img { aspect-ratio: 3 / 2; object-fit: cover; }
+.calma h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); margin: .9rem 0 .5rem; }
+.calma .lugar { --bloco: clamp(56px, 5vw, 76px); position: absolute; right: -14px; bottom: -18px; rotate: 10deg; }
+.calma figure { position: relative; }
+
+/* ---------- 17h BUSCA: a porta (ápice) ---------- */
+.busca [data-sc-stage] { overflow: hidden; background: #F3B6CD; }
+.busca { --abre: clamp(0, calc((var(--sc-p, 0) - .1) * 2.4), 1); }
+.busca__foto { position: absolute; inset: 0; margin: 0; }
+.busca__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; transform: scale(calc(1.14 - var(--abre) * .14)); transform-origin: 52% 60%; }
+.porta { position: absolute; inset: 0; perspective: 1600px; pointer-events: none; }
+.folha {
+  position: absolute; top: 0; bottom: 0; width: 50%; background: #F5A9C8;
+  box-shadow: inset 0 0 0 clamp(10px, 1.4vw, 20px) #F7B9D3, inset 0 0 0 calc(clamp(10px, 1.4vw, 20px) + 3px) #E58FB3;
+  backface-visibility: hidden;
+}
+.folha::before, .folha::after {  /* almofadas da porta */
+  content: ""; position: absolute; left: 16%; right: 16%; border-radius: 18px;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .45), inset 0 -3px 0 #D97CA3, 0 0 0 3px #EC9CBF; background: #F6B0CD;
+}
+.folha::before { top: 9%; height: 40%; }
+.folha::after { bottom: 9%; height: 32%; }
+.folha--esq { left: 0; transform-origin: 0 50%; transform: rotateY(calc(var(--abre) * -108deg)); }
+.folha--dir { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--abre) * 108deg)); }
+.macaneta { position: absolute; top: 52%; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF3C6, #E7B94A 60%, #B9861E); box-shadow: 0 3px 6px rgb(80 30 40 / .35); }
+.folha--esq .macaneta { right: 7%; } .folha--dir .macaneta { left: 7%; }
+.porta__aviso { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; text-align: center; color: var(--sc-ink); }
+.porta__aviso .hora { margin-bottom: 1rem; }
+.porta__aviso h2 { font-size: clamp(2.8rem, 6vw, 5.6rem); background: #FFF7EE; padding: .2em .55em .28em; border-radius: 999px; box-shadow: 0 10px 30px -12px rgb(120 30 70 / .5); }
+.busca__scrim { position: absolute; inset: auto 0 0 0; height: 62%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgb(42 24 56 / .86), rgb(42 24 56 / .62) 42%, rgb(42 24 56 / .2) 72%, transparent); opacity: var(--abre); }
+.busca__copy { position: absolute; z-index: 2; left: var(--sc-gutter); bottom: clamp(2.5rem, 9vh, 6rem); max-width: 40rem; color: #FFF7EE; }
+.busca__copy h2 { font-size: clamp(2.4rem, 4.8vw, 4.8rem); text-wrap: balance; text-shadow: 0 2px 18px rgb(42 24 56 / .35); }
+.busca__copy p { margin: 1rem 0 0; font: 500 clamp(1.15rem, 1.6vw, 1.5rem)/1.4 var(--sc-font-display); color: #FFE9F2; }
+.busca__selo { position: absolute; z-index: 3; top: calc(var(--barra-h) + 1.2rem); left: var(--sc-gutter); }
+.busca__selo .lugar { --bloco: clamp(56px, 5.5vw, 80px); rotate: -7deg; }
+
+/* ---------- VISITA: o logo se remonta sobre o convite ---------- */
+.visita { position: relative; min-height: 100svh; padding: calc(var(--barra-h) + clamp(2rem, 6vh, 4rem)) 0 0; display: flex; flex-direction: column; }
+.visita__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.marca--fim { position: relative; width: min(30rem, 80vw); margin: 0 0 2rem; align-items: flex-start; }
+/* os blocos nas coordenadas exatas do logo original (viewBox 1891×763 da palavra) */
+.marca--fim .marca__blocos { position: absolute; inset: 0; display: block; margin: 0; }
+.marca--fim .marca__blocos .lugar { position: absolute; top: 68.527%; width: 12.105%; }
+.marca--fim .lugar:nth-child(1) { left: 25.699%; } .marca--fim .lugar:nth-child(2) { left: 37.805%; }
+.marca--fim .lugar:nth-child(3) { left: 49.910%; } .marca--fim .lugar:nth-child(4) { left: 62.015%; }
+.visita h2 { font-size: clamp(2.6rem, 5vw, 4.8rem); max-width: 12ch; text-wrap: balance; }
+.visita .sc-body { margin-top: 1.2rem; font-size: 1.1875rem; line-height: 1.6; }
+.recado {
+  position: relative; padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 32px; background: var(--sc-surface);
+  box-shadow: 0 1px 0 #fff inset, 0 24px 50px -28px hsl(var(--sc-shadow-color) / .55);
+}
+.recado h3 { margin: 0 0 1.2rem; font: 600 1.5rem/1.1 var(--sc-font-display); }
+.campo { display: grid; gap: .4rem; margin-bottom: 1rem; min-width: 0; }
+.campo label, .campo legend { font: 600 .9375rem/1.2 var(--sc-font-display); color: var(--sc-ink); padding: 0; }
+.campo input {
+  width: 100%; min-width: 0; min-height: 48px; padding: 0 1rem; border: 2px solid #EAD8E3; border-radius: 16px; background: #FFFBF7; color: var(--sc-ink);
+  font: 500 1.0625rem var(--sc-font-text); caret-color: var(--sc-accent); transition: border-color 160ms var(--sc-ease-out);
+}
+.campo input:focus-visible { outline: none; border-color: var(--sc-accent); box-shadow: 0 0 0 3px rgb(209 43 107 / .18); }
+.campo input:user-invalid { border-color: #C0392B; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
+.pilulas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.pilulas label { position: relative; }
+.pilulas input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pilulas span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid #EAD8E3; background: #FFFBF7; font: 500 1rem var(--sc-font-display); transition: background-color 140ms, border-color 140ms; }
+.pilulas input:checked + span { background: var(--amarelo); border-color: #E9C24D; }
+.pilulas input:focus-visible + span { outline: 3px solid var(--sc-accent); outline-offset: 2px; }
+.previa { margin: 0 0 1.2rem; padding: 1rem 1.1rem; border-radius: 18px 18px 18px 4px; background: #DCF8C6; color: #1F3A1A; font-size: 1rem; line-height: 1.5; }
+.previa small { display: block; margin-bottom: .3rem; font: 600 .8125rem var(--sc-font-display); color: #3C6B33; }
+.recado__nota { margin: .8rem 0 0; font-size: .875rem; color: var(--sc-ink-soft); }
+.rodape { margin-top: auto; padding: clamp(3rem, 8vh, 5rem) 0 2rem; }
+.rodape .sc-wrap { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.6rem; font-size: .9375rem; color: var(--sc-ink-soft); }
+.rodape .sc-wrap::before { content: ""; position: absolute; top: 0; left: var(--sc-gutter); right: var(--sc-gutter); border-top: 2px dotted #E7C3D5; }
+.rodape p { margin: 0; }
+.rodape a { color: var(--sc-ink); font-weight: 700; text-underline-offset: .2em; }
+.rodape ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0; padding: 0; list-style: none; }
+
+/* ---------- celular: composição própria ---------- */
+@media (max-width: 860px) {
+  :root { --barra-h: 64px; }
+  .barra { grid-template-columns: auto 1fr auto; gap: .5rem; }
+  .barra__marca { width: 92px; }
+  .relogio { justify-self: center; width: 150px; height: 46px; margin-top: 2px; }
+  .relogio__rotulo { font-size: .6875rem; bottom: 1px; }
+  .relogio__marco { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  .relogio__marco::after { inset: 10px; }
+  .barra .btn { min-height: 40px; padding: 0 .9em; font-size: .875rem; }
+  .barra .btn svg { display: none; }
+
+  .cena { --cena-w: max(100vw, calc(60svh * 1.7778)); --cena-h: max(60svh, 56.25vw); top: auto; bottom: 0; translate: -58% 0; }
+  .plano--sala img { -webkit-mask: linear-gradient(to bottom, transparent, #000 16%); mask: linear-gradient(to bottom, transparent, #000 16%); }
+  .plano--texto { position: absolute; z-index: 3; left: calc(.58 * max(100vw, calc(60svh * 1.7778)) - 50vw); right: auto; top: calc(max(60svh, 56.25vw) - 100svh); bottom: auto; width: 100vw; display: block; padding: calc(var(--barra-h) + .8rem) var(--sc-gutter) 0; transform: translate3d(0, calc(var(--p) * -4vh), 0); }
+  .chegada__copy { padding-top: 0; }
+  .marca--fim { width: min(70vw, 19rem); margin-bottom: 1.4rem; }
+  .chegada h1 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); max-width: 14ch; }
+  .chegada__sub { margin: .6rem 0 1rem; font-size: 1rem; max-width: 34ch; }
+  .chegada__beat { left: var(--sc-gutter); right: var(--sc-gutter); max-width: none; bottom: 1.2rem; font-size: 1.0625rem; }
+  .plano--menina { transform: translate3d(calc(var(--p) * -4vw), 0, 0) scale(calc(1 + var(--p) * .05)); }
+  .plano--blocos-esq { transform: translate3d(calc(var(--p) * -14vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .2)); }
+  .plano--blocos-dir { transform: translate3d(calc(var(--p) * 2vw), calc(var(--p) * 3vh), 0) scale(calc(1 + var(--p) * .3)); }
+
+  .acolhida .sc-wrap, .visita__grid { grid-template-columns: 1fr; }
+  .acolhida figure { order: -1; width: 88%; margin-inline: auto; }
+  .trilho { padding-top: calc(var(--barra-h) + 4.5rem); }
+  .atv { width: min(72vw, 18rem); }
+  .brincar__selo { top: calc(var(--barra-h) + .6rem); }
+  .calma .sc-wrap { grid-template-columns: 1fr; }
+  .calma__lanche, .calma__soneca { grid-column: 1; margin-top: 0; }
+  .calma__soneca { margin-top: 2rem; }
+  .busca__foto img { object-position: 40% 50%; transform-origin: 45% 70%; }
+  .busca__copy { right: var(--sc-gutter); }
+  .duas { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  .cena { --cena-w: max(100vw, calc(52svh * 1.7778)); --cena-h: max(52svh, 56.25vw); }
+  .plano--texto { left: calc(.58 * max(100vw, calc(52svh * 1.7778)) - 50vw); top: calc(max(52svh, 56.25vw) - 100svh); }
+  .chegada__sub { display: none; }
+  .chegada h1 { margin-bottom: 1rem; font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+}
+@media (max-width: 430px) {
+  .barra { gap: .4rem; padding-inline: 1rem; }
+  .barra__marca { width: 78px; }
+  .relogio { width: 128px; }
+  .barra .btn { font-size: .8125rem; padding: 0 .8em; }
+}
+@media (max-width: 370px) { .barra__marca { width: 70px; } .relogio { width: 116px; } .relogio__rotulo { font-size: .625rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .plano, .plano > .ponteiro, .busca__foto img { transform: none !important; translate: none !important; }
+  .busca { --abre: 1; }
+  .porta { display: none; }
+  .voo__bloco img { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="sc-grain" aria-hidden="true"></div>
+<a class="vh pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="barra">
+  <a class="barra__marca" href="#chegada" aria-label="Creche Faniquita Baby, início"><img src="assets/logo-completo.svg" alt="" width="1891" height="763"><span class="casa" data-casa="0"></span><span class="casa" data-casa="1"></span><span class="casa" data-casa="2"></span><span class="casa" data-casa="3"></span></a>
+  <nav class="relogio" aria-label="O dia na creche">
+    <div class="relogio__fundo" aria-hidden="true"></div>
+    <svg viewBox="0 0 248 64" aria-hidden="true">
+      <path class="relogio__arco" id="arco" d="M14 52 Q124 -14 234 52"/>
+      <path class="relogio__feito" id="arco-feito" d="M14 52 Q124 -14 234 52"/>
+      <circle class="relogio__sol" id="sol" r="8" cx="14" cy="52" fill="#FFC93C"/>
+    </svg>
+    <!-- marcos posicionados pelo script; sem JS ficam ocultos e o rótulo resume -->
+    <p class="relogio__rotulo" id="rotulo" aria-live="polite"><b>07h</b> Chegada</p>
+  </nav>
+  <a class="btn" href="#visita"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Agendar visita</a>
+</header>
+
+<div class="voo" aria-hidden="true">
+  <div class="voo__bloco" data-bloco="0"><img src="assets/bloco-b1.svg" alt=""></div>
+  <div class="voo__bloco" data-bloco="1"><img src="assets/bloco-a.svg" alt=""></div>
+  <div class="voo__bloco" data-bloco="2"><img src="assets/bloco-b2.svg" alt=""></div>
+  <div class="voo__bloco" data-bloco="3"><img src="assets/bloco-y.svg" alt=""></div>
+</div>
+
+<main id="conteudo">
+
+  <!-- 07h · CHEGADA: pin + planos -->
+  <section id="chegada" class="chegada" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#FFF7EE" data-hora="07h" data-nome="Chegada">
+    <div data-sc-stage>
+      <div class="cena">
+        <div class="plano plano--sala"><div class="ponteiro"><img src="assets/hero-sala.webp" alt="" width="2560" height="1440" fetchpriority="high"></div></div>
+        <div class="plano plano--texto">
+          <div class="chegada__copy" data-sc-cue="0 0.66 0">
+            <h1 class="sc-display">Cuidando e educando com carinho desde 2016.</h1>
+            <p class="chegada__sub">Uma creche para os primeiros anos, onde cada dia vira descoberta.</p>
+            <a class="btn" href="#visita">Agendar visita</a>
+          </div>
+        </div>
+        <div class="plano plano--menina"><div class="ponteiro"><img src="assets/hero-menina.webp" alt="Menina de vestido amarelo rindo com três balões na sala da creche" width="572" height="1411"></div></div>
+        <div class="plano plano--blocos-esq" aria-hidden="true"><div class="ponteiro"><img src="assets/hero-blocos-esq.webp" alt="" width="727" height="312"></div></div>
+        <div class="plano plano--blocos-dir" aria-hidden="true"><div class="ponteiro"><img src="assets/hero-blocos-dir.webp" alt="" width="412" height="347"></div></div>
+      </div>
+      <p class="chegada__beat" data-sc-cue="0.44 1 0.16 0.08"><span class="hora">07h</span><br>A porta abre, a mochila vai pro gancho e o dia começa.</p>
+    </div>
+  </section>
+
+  <!-- 08h · ACOLHIDA: flow + reveal + count -->
+  <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida">
+    <div class="sc-wrap">
+      <div class="sc-stack" data-sc-in data-sc-stagger="70">
+        <span class="hora">08h</span>
+        <h2 class="sc-display">Bom dia. Pode entrar.</h2>
+        <p class="sc-body">Aqui, quem recebe a criança se abaixa até a altura dela. Um abraço, um nome chamado com carinho, a mão segurando a mão até ela se sentir em casa.</p>
+        <p class="sc-body">É assim que a Faniquita cuida e educa: sem pressa, olho no olho, com a família por perto.</p>
+        <div class="dez"><span class="dez__n" data-sc-count="0 10">10</span><span class="dez__t">anos de histórias desde 2016</span></div>
+      </div>
+      <figure class="foto-forma foto-forma--nuvem" data-sc-reveal="up" data-sc-reveal-at="0.08 0.5">
+        <img src="assets/acolhida.webp" alt="Educadora ajoelhada recebe um menino de mochila azul na entrada da creche" width="1100" height="1375" loading="lazy">
+        <span class="lugar lugar--pouso" data-pouso="0"><img src="assets/bloco-b1.svg" alt=""></span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 09h · BRINCAR: pan -->
+  <section id="brincar" class="brincar" data-sc-act="pan" data-sc-span="3.5" data-sc-drift="#FFF0C4" data-hora="09h" data-nome="Brincar">
+    <div data-sc-stage>
+      <div class="brincar__selo"><span class="lugar lugar--pouso" data-pouso="1"><img src="assets/bloco-a.svg" alt=""></span></div>
+      <div class="trilho" data-sc-pan="0.04">
+        <div class="trilho__abre">
+          <span class="hora">09h</span>
+          <h2 class="sc-display">Brincar é coisa séria.</h2>
+          <p class="sc-body">É brincando que a criança aprende a pensar, criar e conviver. Por aqui o dia tem tinta, terra, música e movimento.</p>
+        </div>
+        <figure class="atv atv--arco" style="--i:1"><img src="assets/pintura.webp" alt="Menino mostra as mãos pintadas de amarelo e azul ao lado de um papel cheio de carimbos de mão" width="900" height="1125" loading="lazy"><figcaption><h3>Pintura</h3><p>Mão na tinta, papel no chão e muita cor.</p></figcaption></figure>
+        <figure class="atv atv--flor" style="--i:2"><img src="assets/horta.webp" alt="Duas crianças plantam mudas num canteiro de madeira com a educadora" width="900" height="1125" loading="lazy"><figcaption><h3>Horta</h3><p>Semente na terra e paciência pra ver crescer.</p></figcaption></figure>
+        <figure class="atv atv--ticket" style="--i:3"><img src="assets/movimento.webp" alt="Crianças de quimono branco treinam um chute sobre tapetes coloridos" width="900" height="1125" loading="lazy"><figcaption><h3>Movimento</h3><p>Taekwondo, circuito e corpo em ação.</p></figcaption></figure>
+        <figure class="atv atv--arco" style="--i:4"><img src="assets/bale.webp" alt="Três meninas de collant e saia cor-de-rosa erguem os braços rindo numa aula de balé, com a professora ajoelhada ao lado" width="900" height="1125" loading="lazy"><figcaption><h3>Balé</h3><p>Braços pro alto, ponta do pé e muita risada.</p></figcaption></figure>
+        <figure class="atv atv--selo" style="--i:5"><img src="assets/sensorial.webp" alt="Mãozinhas exploram gelo colorido e bolinhas de gel numa mesa de brincadeira sensorial" width="900" height="1125" loading="lazy"><figcaption><h3>Sensorial</h3><p>Gelo colorido, texturas e descobertas com as mãos.</p></figcaption></figure>
+        <figure class="atv atv--gota" style="--i:6"><img src="assets/passeio.webp" alt="Fila de crianças de mãos dadas com duas educadoras num parque arborizado" width="900" height="1125" loading="lazy"><figcaption><h3>Passeios</h3><p>O mundo lá fora, de mãos dadas.</p></figcaption></figure>
+        <figure class="atv atv--nuvem" style="--i:7"><img src="assets/festa.webp" alt="Crianças fazem bolhas de sabão numa sala enfeitada com bandeirinhas e balões" width="900" height="1125" loading="lazy"><figcaption><h3>Festas</h3><p>Data especial vira festa na sala.</p></figcaption></figure>
+        <p class="trilho__fecha">Toda semana tem novidade.<br><a href="https://www.instagram.com/faniquitababy/" target="_blank" rel="noopener">Veja no Instagram @faniquitababy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11h-13h · CALMA: flow + parallax, silêncio autoral -->
+  <section id="calma" class="calma" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="11h" data-nome="Lanche e soneca">
+    <div class="sc-wrap">
+      <div class="calma__lanche" data-sc-in>
+        <figure><img src="assets/lanche.webp" alt="Mesa baixa com pratinhos de frutas cortadas e mãos de crianças pegando os pedaços" width="1200" height="800" loading="lazy"></figure>
+        <span class="hora">11h</span>
+        <h2 class="sc-display">Hora do lanche.</h2>
+        <p class="sc-body">Na mesinha, junto com os amigos.</p>
+      </div>
+      <div class="calma__soneca" data-sc-in data-sc-parallax="-0.08">
+        <figure><img src="assets/soneca.webp" alt="Criança dorme abraçada a um bichinho de pelúcia enquanto a educadora ajeita a coberta" width="1400" height="933" loading="lazy"><span class="lugar lugar--pouso" data-pouso="2"><img src="assets/bloco-b2.svg" alt=""></span></figure>
+        <span class="hora">13h</span>
+        <h2 class="sc-display">Hora da soneca.</h2>
+        <p class="sc-body">Luz baixa, lençol limpinho e alguém sempre por perto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17h · BUSCA: pin, a porta abre (ápice) -->
+  <section id="busca" class="busca" data-sc-act="pin" data-sc-span="4" data-sc-drift="#FFE7D2" data-hora="17h" data-nome="Busca">
+    <div data-sc-stage>
+      <picture class="busca__foto">
+        <source media="(max-width: 860px)" srcset="assets/busca-m.webp" width="900" height="1600">
+        <img src="assets/busca.webp" alt="No fim da tarde, na entrada da creche com o muro pintado de árvores coloridas, uma menina de uniforme e mochila corre para o abraço da mãe, que chegou do trabalho de blazer e bolsa e a espera ajoelhada" width="2400" height="1350" loading="lazy">
+      </picture>
+      <div class="busca__scrim" aria-hidden="true"></div>
+      <div class="porta" aria-hidden="true">
+        <div class="folha folha--esq"><span class="macaneta"></span></div>
+        <div class="folha folha--dir"><span class="macaneta"></span></div>
+      </div>
+      <div class="porta__aviso" data-sc-cue="0 0.2 0 0.08"><span class="hora">17h</span><h2 class="sc-display">Quem chegou?</h2></div>
+      <div class="busca__selo"><span class="lugar lugar--pouso" data-pouso="3"><img src="assets/bloco-y.svg" alt=""></span></div>
+      <div class="busca__copy" data-sc-cue="0.46 1 0.12 0.05">
+        <h2 class="sc-display">A melhor parte do dia é quando você chega.</h2>
+        <p>E ela tem um dia inteiro pra te contar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITA: flow, o logo se remonta e o convite vira mensagem -->
+  <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita">
+    <div class="sc-wrap visita__grid">
+      <div>
+        <p class="marca marca--fim" role="img" aria-label="Faniquita Baby">
+          <img class="marca__palavra" src="assets/logo-palavra.svg" alt="" width="1891" height="763">
+          <span class="marca__blocos">
+            <span class="lugar" data-fim="0"><img src="assets/bloco-b1.svg" alt=""></span><span class="lugar" data-fim="1"><img src="assets/bloco-a.svg" alt=""></span><span class="lugar" data-fim="2"><img src="assets/bloco-b2.svg" alt=""></span><span class="lugar" data-fim="3"><img src="assets/bloco-y.svg" alt=""></span>
+          </span>
+        </p>
+        <h2 class="sc-display">Venha conhecer a Faniquita.</h2>
+        <p class="sc-body">Conte um pouco sobre a sua criança e a gente combina a visita pelo WhatsApp. Turmas, vagas e horários, a gente explica na conversa.</p>
+      </div>
+
+      <div class="recado">
+        <h3>Sua mensagem</h3>
+        <noscript><p class="sc-body">Fale com a gente no WhatsApp: <a href="https://wa.me/5568999670785">(68) 99967-0785</a></p></noscript>
+        <form id="recado" hidden novalidate>
+          <div class="duas">
+            <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="60"></div>
+            <div class="campo"><label for="f-crianca">Nome da criança</label><input id="f-crianca" name="crianca" autocomplete="off" maxlength="40"></div>
+          </div>
+          <div class="campo"><label for="f-idade">Idade da criança</label><input id="f-idade" name="idade" placeholder="ex.: 1 ano e 8 meses" maxlength="30"></div>
+          <fieldset class="campo">
+            <legend>Melhor horário para a visita</legend>
+            <div class="pilulas">
+              <label><input type="radio" name="periodo" value="manhã" checked><span>Manhã</span></label>
+              <label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+              <label><input type="radio" name="periodo" value="qualquer horário"><span>Tanto faz</span></label>
+            </div>
+          </fieldset>
+          <p class="previa" aria-live="polite"><small>Prévia no WhatsApp</small><span id="previa"></span></p>
+          <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Agendar visita</button>
+          <p class="recado__nota" id="recado-nota">Abre o WhatsApp com a mensagem pronta. Nada fica salvo neste site.</p>
+        </form>
+      </div>
+    </div>
+
+    <footer class="rodape">
+      <div class="sc-wrap">
+        <p>Creche Faniquita Baby · cuidando e educando com carinho desde 2016.</p>
+        <ul>
+          <li><a href="https://wa.me/5568999670785">WhatsApp (68) 99967-0785</a></li>
+          <li><a href="https://www.instagram.com/faniquitababy/" target="_blank" rel="noopener">@faniquitababy</a></li>
+          <li>Fotos ilustrativas.</li>
+        </ul>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="faniquita.js"></script>
+</body>
+</html>
