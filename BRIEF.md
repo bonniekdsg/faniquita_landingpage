@@ -57,7 +57,7 @@ Todas as crianças vestem o uniforme da creche: camiseta branca com mancha azul 
 | 08h Acolhida | flow + reveal (nuvem) + count real (10 anos) | confiança pede leitura, não espetáculo |
 | 09h Brincar | pan 3.2 com formas recortadas | amplitude: muitas atividades, lado a lado |
 | 11h-13h Calma | flow + parallax leve, chão azul com borda ondulada | silêncio autoral antes do ápice |
-| 17h Busca | pin 4.0, porta de duas folhas abrindo em 3D por --sc-p | ápice, maior span da página |
+| 17h Busca | pin 4.0, a porta real da creche (foto) abre em 3D, a câmera atravessa o vão e a foto do reencontro fica em tela cheia com o texto e os corações; a rolagem segue direto para a visita (span 3) | ápice, maior span da página |
 | Visita | flow, logo remontado + compositor de mensagem | resolve e segura; rodapé dentro da cena |
 
 Assinatura: voo dos blocos B-A-B-Y (faniquita.js). Desde 16/12/2026 o hero não tem logo (pedido do usuário: redundante com o header); os blocos saltam do logo do header, correm pelo alto, mergulham na sala e sobem com os balões. Navegação: relógio de sol em arco (faniquita.js).
@@ -69,3 +69,11 @@ O usuário enviou fotos da filha na creche como referência. Os rostos foram bor
 - **Busca:** a entrada real (muro pintado, porta de alumínio ondulado, cascalho com pedras de girassol); a mãe volta do trabalho. Versão vertical própria para o celular (`out/busca-m.jpg`).
 - **Balé** entrou na trilha de atividades.
 - **Arquitetura:** a escola é de alvenaria (paredes rebocadas, forro liso); madeira só em móveis e esquadrias (`prompts/_alvenaria.txt`).
+
+## Porta, decoração e hero (16/12/2026)
+
+- **Busca:** a porta é a fachada da creche (imagem de referência do usuário, limpa de interface e do logo pintado pelo Nano Banana 3). O vão saiu de uma segunda edição com o vão em verde chapado, alinhada pixel a pixel à foto fechada; as folhas e a sombra interna são camadas (`src/porta.py`). Fachada vertical própria para o celular.
+- **Decoração** no estilo das referências do usuário: faíscas amarelas nos títulos, selo de coração na acolhida, selos de maçã e "zzz" na calma, corações e nuvens no fechamento da busca, colina com ursinho lendo (ilustração chapada) e brotos antes do rodapé (`assets/deco/`).
+- **Hero:** a sala ganhou brinquedos coloridos (arco-íris de madeira, livros, planta pendente, bandeirinhas) e um véu creme atrás do título e do logo do header.
+- **Celular:** menu hambúrguer (momentos do dia + "Agendar visita"); o header fica com logo, relógio de sol e ☰, e o hero mantém o seu "Agendar visita".
+- **Hero:** título em duas linhas fixas ("Cuidando e educando / com carinho desde 2016.").
