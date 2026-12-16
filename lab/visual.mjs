@@ -17,13 +17,13 @@ for (const nome of (process.env.MOTOR || 'chromium,webkit').split(',')) {
     const m = await p.evaluate(() => {
       const r = (s) => document.querySelector(s).getBoundingClientRect();
       const card = r('.recado'), ins = [...document.querySelectorAll('.recado input:not([type=radio])')].map((e) => e.getBoundingClientRect());
-      const marca = r('.barra__marca'), rel = r('.relogio'), btn = r('.barra .btn');
-      const pal = r('.marca--fim .marca__palavra'), bl = [...document.querySelectorAll('[data-fim]')].map((e) => e.getBoundingClientRect());
+      // itens visíveis do header, da esquerda para a direita (no celular: logo e ☰; no desktop: logo, relógio e botão)
+      const barra = [...document.querySelectorAll('.barra__marca, .relogio, .barra__agendar, .menu-botao')]
+        .map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0).sort((a, b) => a.left - b.left);
       return {
         inputsForaDoCartao: ins.filter((i) => i.right > card.right - 10 || i.left < card.left + 10).length,
         larguras: [...new Set(ins.map((i) => Math.round(i.right)))].join('/'),
-        headerSobrepoe: marca.right > rel.left - 2 || rel.right > btn.left - 2, btnForaDaTela: btn.right > innerWidth,
-        babyDesvio: Math.round((bl[0].left + bl[3].right) / 2 - (pal.left + pal.right) / 2),
+        headerSobrepoe: barra.some((b, i) => i && barra[i - 1].right > b.left - 2), btnForaDaTela: barra.at(-1).right > innerWidth,
         hOverflow: document.documentElement.scrollWidth - innerWidth,
       };
     });

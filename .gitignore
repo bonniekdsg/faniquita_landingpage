@@ -13,3 +13,6 @@ lab/*
 !lab/menu.mjs
 !lab/folha.py
 !lab/hero.json
+!lab/faisca.mjs
+!lab/visita.mjs
+!lab/nuvens.mjs
