@@ -72,28 +72,86 @@ a { color: inherit; }
 .casa { position: absolute; top: 68.527%; width: 12.105%; aspect-ratio: 228.9 / 232.81; pointer-events: none; }
 .casa:nth-of-type(1) { left: 25.699%; } .casa:nth-of-type(2) { left: 37.805%; } .casa:nth-of-type(3) { left: 49.910%; } .casa:nth-of-type(4) { left: 62.015%; }
 .barra .btn { justify-self: end; min-height: 44px; font-size: 1rem; }
-.relogio { position: relative; width: 248px; height: 64px; margin-top: 6px; }
+/* relógio de sol: a caixa tem a proporção exata do viewBox (240×60), então
+   os marcos em % caem no mesmo ponto do arco em qualquer largura */
+.relogio {
+  --sol-nucleo: #FFB27A; --sol-raio: #FF9F8A; --sol-brilho: #FFC9B5; --ceu: 255 214 200;
+  position: relative; width: 248px; aspect-ratio: 240 / 60; margin-top: 4px;
+}
 .relogio__fundo {
-  position: absolute; inset: -6px -14px -2px; border-radius: 0 0 140px 140px / 0 0 60px 60px;
-  background: rgb(255 255 255 / .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 20px -10px hsl(var(--sc-shadow-color) / .35);
+  position: absolute; inset: -8px -16px -6px; border-radius: 0 0 140px 140px / 0 0 62px 62px;
+  background: linear-gradient(to bottom, rgb(var(--ceu) / .55), rgb(var(--ceu) / 0) 78%), rgb(255 255 255 / .84);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 8px 22px -12px hsl(var(--sc-shadow-color) / .4);
 }
-.relogio svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.relogio__arco { fill: none; stroke: #EADCE6; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
-.relogio__feito { fill: none; stroke: var(--amarelo); stroke-width: 4; stroke-linecap: round; }
-.relogio__sol { transition: fill 300ms linear; }
+.relogio > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.relogio__arco { fill: none; stroke: #E6D6E2; stroke-width: 2.6; stroke-dasharray: .1 6.4; stroke-linecap: round; }
+.relogio__feito { fill: none; stroke: url(#trilha); stroke-width: 3.6; stroke-linecap: round; }
+.sol__halo { fill: url(#sol-halo); opacity: var(--sol-halo, .5); }
+.sol__raios { stroke: var(--sol-raio); stroke-width: 1.7; stroke-linecap: round; }
+.sol__rosto { fill: none; stroke: #6B3A2A; stroke-width: 1.05; stroke-linecap: round; }
+.sol__bochecha { fill: #FF8FA8; opacity: .7; }
+.sol__horizonte { opacity: 0; }
+.sol__nucleo { fill: var(--sol-nucleo); stroke: rgb(255 255 255 / .9); stroke-width: 1.2; }
+.sol__pulo { transform-box: fill-box; transform-origin: center; }
+.sol__pulo.chegou { animation: sol-chega 420ms var(--sc-ease-out); }
+@keyframes sol-chega { 40% { transform: scale(1.16); } }
+
 .relogio__marco {
-  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; cursor: pointer;
+  position: absolute; width: 26px; height: 26px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.relogio__marco::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #D9C6D3; transition: background-color 160ms, transform 160ms var(--sc-ease-out); }
-.relogio__marco[aria-current="step"]::after { background: var(--sc-accent); transform: scale(1.2); }
-@media (hover: hover) and (pointer: fine) { .relogio__marco:hover::after { transform: scale(1.35); background: var(--rosa); } }
-.relogio__rotulo {
-  position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; margin: 0;
+.relogio__marco::before {  /* aura do hover */
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: rgb(254 122 174 / .18);
+  transform: scale(.3); opacity: 0; transition: transform 220ms var(--sc-ease-out), opacity 160ms;
+}
+.relogio__marco::after {  /* o ponto: futuro = lilás, já passou = branco com aro dourado */
+  content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #DCCBD8;
+  transition: background-color 200ms, box-shadow 200ms, transform 220ms var(--sc-ease-out), opacity 200ms;
+}
+.relogio__marco.passou::after { background: #fff; box-shadow: 0 0 0 2px #FFC04D; }
+.relogio__marco.sob-sol::after { opacity: 0; transform: scale(.4); }
+.relogio__marco:focus-visible { outline: 2.5px solid var(--sc-accent); outline-offset: -1px; }
+@media (hover: hover) and (pointer: fine) {
+  .relogio__marco:hover::before { transform: scale(1); opacity: 1; }
+  .relogio__marco:not(.sob-sol):hover::after { transform: scale(1.45); background: #fff; box-shadow: 0 0 0 2px var(--rosa); }
+}
+.relogio__marco:active::after { transform: scale(1.2); }
+
+.relogio__rotulo, .relogio__dica {
+  position: absolute; left: -12px; right: -12px; bottom: 3px; margin: 0; text-align: center; white-space: nowrap;
   font: 600 .8125rem/1 var(--sc-font-display); letter-spacing: .02em; color: var(--sc-ink);
+  transition: opacity 160ms, translate 200ms var(--sc-ease-out);
 }
 .relogio__rotulo b { color: var(--sc-accent); font-weight: 600; }
+.relogio__rotulo.troca { animation: rotulo-troca 340ms var(--sc-ease-out); }
+@keyframes rotulo-troca { from { opacity: 0; translate: 0 4px; } }
+.relogio__dica { color: var(--sc-ink-soft); opacity: 0; translate: 0 3px; pointer-events: none; }
+.relogio__dica b { color: var(--sc-ink); font-weight: 600; }
+.relogio.previa .relogio__rotulo { opacity: 0; translate: 0 -3px; }
+.relogio.previa .relogio__dica { opacity: 1; translate: 0 0; }
+.relogio__sub, .relogio__seta { display: none; }
+@media (min-width: 1100px) {
+  .relogio { width: 272px; margin-top: 2px; }
+  .relogio__fundo { inset: -8px -86px -42px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .relogio__rotulo, .relogio__dica { font-size: 1rem; bottom: 0; }
+  .relogio__sub {
+    display: block; position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; margin: 0; white-space: nowrap;
+    padding: .32em .9em; border-radius: 999px; background: rgb(var(--ceu) / .5);
+    font: 600 .75rem/1.1 var(--sc-font-text); color: var(--sc-ink-soft); transition: background-color 300ms;
+  }
+  .relogio__seta {
+    display: grid; place-items: center; position: absolute; top: 50%; width: 36px; height: 36px; translate: 0 -50%; padding: 0; border: 0; border-radius: 50%;
+    background: rgb(254 122 174 / .13); color: var(--sc-ink); cursor: pointer;
+    transition: background-color 160ms, transform 160ms var(--sc-ease-out), opacity 200ms;
+  }
+  .relogio__seta[hidden] { display: none; }
+  .relogio__seta--ant { left: -60px; } .relogio__seta--prox { right: -60px; }
+  .relogio__seta svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .relogio__seta:disabled { opacity: .3; cursor: default; }
+  .relogio__seta:not(:disabled):hover { background: rgb(254 122 174 / .26); transform: scale(1.06); }
+  .relogio__seta:not(:disabled):active { transform: scale(.94); }
+}
 
 /* ---------- etiqueta de hora (a gramática: a hora é a navegação) ---------- */
 .hora {
@@ -304,10 +362,12 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   :root { --barra-h: 64px; }
   .barra { grid-template-columns: auto 1fr auto; gap: .5rem; }
   .barra__marca { width: 92px; }
-  .relogio { justify-self: center; width: 150px; height: 46px; margin-top: 2px; }
-  .relogio__rotulo { font-size: .6875rem; bottom: 1px; }
-  .relogio__marco { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
-  .relogio__marco::after { inset: 10px; }
+  .relogio { justify-self: center; align-self: start; width: 156px; margin-top: 7px; }
+  .relogio__fundo { inset: -12px -14px -19px; }
+  .relogio__rotulo, .relogio__dica { font-size: .6875rem; bottom: auto; top: calc(100% + 3px); }
+  .relogio__marco { width: 28px; height: 28px; }
+  .relogio__marco::after { inset: 11px; }
+  .relogio__marco.passou::after { box-shadow: 0 0 0 1.5px #FFC04D; }
   .barra .btn { min-height: 40px; padding: 0 .9em; font-size: .875rem; }
   .barra .btn svg { display: none; }
 
@@ -344,10 +404,10 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 @media (max-width: 430px) {
   .barra { gap: .4rem; padding-inline: 1rem; }
   .barra__marca { width: 78px; }
-  .relogio { width: 128px; }
+  .relogio { width: 132px; }
   .barra .btn { font-size: .8125rem; padding: 0 .8em; }
 }
-@media (max-width: 370px) { .barra__marca { width: 70px; } .relogio { width: 116px; } .relogio__rotulo { font-size: .625rem; } }
+@media (max-width: 370px) { .barra__marca { width: 70px; } .relogio { width: 118px; } .relogio__rotulo, .relogio__dica { font-size: .625rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   .plano, .plano > .ponteiro, .busca__foto img { transform: none !important; translate: none !important; }
@@ -366,13 +426,39 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   <a class="barra__marca" href="#chegada" aria-label="Creche Faniquita Baby, início"><img src="assets/logo-completo.svg" alt="" width="1891" height="763"><span class="casa" data-casa="0"></span><span class="casa" data-casa="1"></span><span class="casa" data-casa="2"></span><span class="casa" data-casa="3"></span></a>
   <nav class="relogio" aria-label="O dia na creche">
     <div class="relogio__fundo" aria-hidden="true"></div>
-    <svg viewBox="0 0 248 64" aria-hidden="true">
-      <path class="relogio__arco" id="arco" d="M14 52 Q124 -14 234 52"/>
-      <path class="relogio__feito" id="arco-feito" d="M14 52 Q124 -14 234 52"/>
-      <circle class="relogio__sol" id="sol" r="8" cx="14" cy="52" fill="#FFC93C"/>
+    <svg viewBox="0 0 240 60" aria-hidden="true">
+      <defs>
+        <linearGradient id="trilha" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="224" y2="0">
+          <stop offset="0" stop-color="#FFB59E"/><stop offset=".42" stop-color="#FFD54A"/><stop offset=".78" stop-color="#FFAE45"/><stop offset="1" stop-color="#F7779A"/>
+        </linearGradient>
+        <linearGradient id="g-nasce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDA4F"/><stop offset="1" stop-color="#FFA03C"/></linearGradient>
+        <linearGradient id="g-poe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB24A"/><stop offset="1" stop-color="#FF6F61"/></linearGradient>
+        <radialGradient id="sol-halo"><stop offset=".35" style="stop-color:var(--sol-brilho)"/><stop offset="1" style="stop-color:var(--sol-brilho);stop-opacity:0"/></radialGradient>
+      </defs>
+      <path class="relogio__arco" id="arco" d="M16 50 Q120 -10 224 50"/>
+      <path class="relogio__feito" id="arco-feito" d="M16 50 Q120 -10 224 50"/>
+      <g class="relogio__sol" id="sol" transform="translate(16 50)">
+        <circle class="sol__halo" r="19"/>
+        <g class="sol__pulo" id="sol-pulo">
+        <g class="sol__corpo" id="sol-corpo">
+          <g class="sol__raios" id="sol-raios"><line x1="0" y1="-11.6" x2="0" y2="-15.8" transform="rotate(0)"/><line x1="0" y1="-11.6" x2="0" y2="-14.2" transform="rotate(45)"/><line x1="0" y1="-11.6" x2="0" y2="-15.8" transform="rotate(90)"/><line x1="0" y1="-11.6" x2="0" y2="-14.2" transform="rotate(135)"/><line x1="0" y1="-11.6" x2="0" y2="-15.8" transform="rotate(180)"/><line x1="0" y1="-11.6" x2="0" y2="-14.2" transform="rotate(225)"/><line x1="0" y1="-11.6" x2="0" y2="-15.8" transform="rotate(270)"/><line x1="0" y1="-11.6" x2="0" y2="-14.2" transform="rotate(315)"/></g>
+          <circle class="sol__nucleo" r="9.2"/>
+          <ellipse cx="-3.4" cy="-4.6" rx="2.6" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-30 -3.4 -4.6)"/>
+          <path class="sol__rosto" d="M-5.1 -1.2q1.3-1.5 2.6 0M2.5 -1.2q1.3-1.5 2.6 0M-2.6 2.2q2.6 2.6 5.2 0"/>
+          <ellipse class="sol__bochecha" cx="-5.6" cy="2.3" rx="1.7" ry="1.1"/>
+          <ellipse class="sol__bochecha" cx="5.6" cy="2.3" rx="1.7" ry="1.1"/>
+        </g>
+          <g class="sol__horizonte" id="sol-nasce"><g stroke="#FFB23F" stroke-width="1.8" stroke-linecap="round"><line x1="-11.03" y1="-1.58" x2="-14.65" y2="-2.76"/><line x1="-6.82" y1="-7.38" x2="-9.05" y2="-10.46"/><line x1="0.00" y1="-9.60" x2="0.00" y2="-13.40"/><line x1="6.82" y1="-7.38" x2="9.05" y2="-10.46"/><line x1="11.03" y1="-1.58" x2="14.65" y2="-2.76"/></g><path d="M-9 2A9 9 0 0 1 9 2z" fill="url(#g-nasce)"/><path transform="translate(4.5 4.6) scale(1.0)" fill="#FFE9A8" d="M-8 0h16a3.2 3.2 0 0 0-.6-6.3a4.6 4.6 0 0 0-8.6-1.9a3.6 3.6 0 0 0-5.6 2.6a2.9 2.9 0 0 0-1.2 5.6z"/><path transform="translate(-5 5.2) scale(0.85)" fill="#FF7B74" d="M-8 0h16a3.2 3.2 0 0 0-.6-6.3a4.6 4.6 0 0 0-8.6-1.9a3.6 3.6 0 0 0-5.6 2.6a2.9 2.9 0 0 0-1.2 5.6z"/></g>
+          <g class="sol__horizonte" id="sol-poe"><g stroke="#FF8A5B" stroke-width="1.8" stroke-linecap="round"><line x1="-11.03" y1="-1.58" x2="-14.65" y2="-2.76"/><line x1="-6.82" y1="-7.38" x2="-9.05" y2="-10.46"/><line x1="0.00" y1="-9.60" x2="0.00" y2="-13.40"/><line x1="6.82" y1="-7.38" x2="9.05" y2="-10.46"/><line x1="11.03" y1="-1.58" x2="14.65" y2="-2.76"/></g><path d="M-9 2A9 9 0 0 1 9 2z" fill="url(#g-poe)"/><path transform="translate(-3.5 4.8) scale(0.95)" fill="#FFB3CB" d="M-8 0h16a3.2 3.2 0 0 0-.6-6.3a4.6 4.6 0 0 0-8.6-1.9a3.6 3.6 0 0 0-5.6 2.6a2.9 2.9 0 0 0-1.2 5.6z"/><path transform="translate(5.5 5.4) scale(0.9)" fill="#F7668F" d="M-8 0h16a3.2 3.2 0 0 0-.6-6.3a4.6 4.6 0 0 0-8.6-1.9a3.6 3.6 0 0 0-5.6 2.6a2.9 2.9 0 0 0-1.2 5.6z"/></g>
+        </g>
+      </g>
     </svg>
     <!-- marcos posicionados pelo script; sem JS ficam ocultos e o rótulo resume -->
     <p class="relogio__rotulo" id="rotulo" aria-live="polite"><b>07h</b> Chegada</p>
+    <p class="relogio__dica" id="dica" aria-hidden="true"></p>
+    <p class="relogio__sub" id="sub" aria-hidden="true">Nascer do sol · recepção com carinho</p>
+    <button class="relogio__seta relogio__seta--ant" type="button" id="seta-ant" aria-label="Momento anterior do dia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+    <button class="relogio__seta relogio__seta--prox" type="button" id="seta-prox" aria-label="Próximo momento do dia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </nav>
   <a class="btn" href="#visita"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Agendar visita</a>
 </header>
@@ -387,7 +473,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
 <main id="conteudo">
 
   <!-- 07h · CHEGADA: pin + planos -->
-  <section id="chegada" class="chegada" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#FFF7EE" data-hora="07h" data-nome="Chegada">
+  <section id="chegada" class="chegada" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#FFF7EE" data-hora="07h" data-nome="Chegada" data-sub="Nascer do sol · recepção com carinho">
     <div data-sc-stage>
       <div class="cena">
         <div class="plano plano--sala"><div class="ponteiro"><img src="assets/hero-sala.webp" alt="" width="2560" height="1440" fetchpriority="high"></div></div>
@@ -407,7 +493,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 08h · ACOLHIDA: flow + reveal + count -->
-  <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida">
+  <section id="acolhida" class="acolhida sc-section" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="08h" data-nome="Acolhida" data-sub="Manhã · acolhimento">
     <div class="sc-wrap">
       <div class="sc-stack" data-sc-in data-sc-stagger="70">
         <span class="hora">08h</span>
@@ -424,7 +510,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 09h · BRINCAR: pan -->
-  <section id="brincar" class="brincar" data-sc-act="pan" data-sc-span="3.5" data-sc-drift="#FFF0C4" data-hora="09h" data-nome="Brincar">
+  <section id="brincar" class="brincar" data-sc-act="pan" data-sc-span="3.5" data-sc-drift="#FFF0C4" data-hora="09h" data-nome="Brincar" data-sub="Manhã · atividades e descobertas">
     <div data-sc-stage>
       <div class="brincar__selo"><span class="lugar lugar--pouso" data-pouso="1"><img src="assets/bloco-a.svg" alt=""></span></div>
       <div class="trilho" data-sc-pan="0.04">
@@ -446,7 +532,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 11h-13h · CALMA: flow + parallax, silêncio autoral -->
-  <section id="calma" class="calma" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="11h" data-nome="Lanche e soneca">
+  <section id="calma" class="calma" data-sc-act="flow" data-sc-drift="#FFF7EE" data-hora="11h" data-nome="Lanche e soneca" data-sub="Meio-dia · alimentação e descanso">
     <div class="sc-wrap">
       <div class="calma__lanche" data-sc-in>
         <figure><img src="assets/lanche.webp" alt="Mesa baixa com pratinhos de frutas cortadas e mãos de crianças pegando os pedaços" width="1200" height="800" loading="lazy"></figure>
@@ -464,7 +550,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- 17h · BUSCA: pin, a porta abre (ápice) -->
-  <section id="busca" class="busca" data-sc-act="pin" data-sc-span="4" data-sc-drift="#FFE7D2" data-hora="17h" data-nome="Busca">
+  <section id="busca" class="busca" data-sc-act="pin" data-sc-span="4" data-sc-drift="#FFE7D2" data-hora="17h" data-nome="Busca" data-sub="Pôr do sol · o reencontro">
     <div data-sc-stage>
       <picture class="busca__foto">
         <source media="(max-width: 860px)" srcset="assets/busca-m.webp" width="900" height="1600">
@@ -485,7 +571,7 @@ fieldset.campo { border: 0; margin: 0 0 1.2rem; padding: 0; }
   </section>
 
   <!-- VISITA: flow, o logo se remonta e o convite vira mensagem -->
-  <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita">
+  <section id="visita" class="visita" data-sc-act="flow" data-sc-drift="#FFE5F0" data-hora="" data-nome="Agendar visita" data-sub="Fim do dia · venha conhecer">
     <div class="sc-wrap visita__grid">
       <div>
         <p class="marca marca--fim" role="img" aria-label="Faniquita Baby">
